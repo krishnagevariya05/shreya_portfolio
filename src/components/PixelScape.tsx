@@ -3,7 +3,7 @@ import { useReducedMotion } from 'framer-motion'
 
 // A tiny-pixel countryside along the bottom of the hero. It has no sky layer, so it sits
 // straight on the page background, and tells four short chapters one after another:
-//   morning walk -> spring blossoms -> rain -> rainbow -> winter aurora.
+//   morning walk -> spring blossoms -> rainbow -> winter aurora.
 // A small pixel traveller walks through every chapter. Hover paints pixels in the
 // cursor gradient (#FF8FC7 -> #FFC531).
 type RGB = [number, number, number]
@@ -21,7 +21,7 @@ const rgb = (c: RGB, k = 1) => `rgb(${Math.min(255, c[0] * k) | 0},${Math.min(25
 const hash = (c: number, r: number) => (((c * 73856093) ^ (r * 19349663)) >>> 0) % 1000 / 1000
 const rng = (seed: number) => () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647 }
 
-type SceneId = 'morning' | 'spring' | 'rain' | 'rainbow' | 'winter'
+type SceneId = 'morning' | 'spring' | 'rainbow' | 'winter'
 type Scene = {
   id: SceneId
   hills: [RGB, RGB][]
@@ -38,7 +38,6 @@ type Scene = {
 const SCENES: Scene[] = [
   { id: 'morning', hills: [[[176, 218, 184], [140, 196, 160]], [[128, 198, 140], [86, 164, 112]], [[100, 184, 112], [60, 138, 88]]], tree: [[28, 128, 128], [56, 160, 144]], trunk: [120, 84, 60], roof: [190, 62, 46], tint: 1, window: [170, 206, 232], flowers: true, top: [198, 58, 33] },
   { id: 'spring', hills: [[[196, 232, 170], [160, 214, 148]], [[156, 222, 136], [112, 194, 114]], [[128, 210, 112], [84, 172, 92]]], tree: [[240, 140, 184], [255, 196, 220]], trunk: [112, 78, 68], roof: [204, 92, 120], tint: 1, window: [170, 206, 232], flowers: true, top: [26, 74, 170] },
-  { id: 'rain', hills: [[[178, 198, 200], [146, 174, 180]], [[138, 170, 172], [98, 142, 152]], [[112, 154, 154], [70, 118, 126]]], tree: [[36, 96, 104], [66, 128, 132]], trunk: [96, 74, 62], roof: [190, 62, 46], tint: 0.9, window: [255, 206, 120], flowers: false, top: [198, 58, 33] },
   { id: 'rainbow', hills: [[[190, 230, 178], [152, 210, 152]], [[150, 220, 146], [102, 190, 120]], [[120, 208, 118], [72, 168, 96]]], tree: [[36, 150, 112], [92, 192, 132]], trunk: [112, 82, 62], roof: [190, 62, 46], tint: 1, window: [170, 206, 232], flowers: true, top: [26, 74, 170] },
   { id: 'winter', hills: [[[196, 214, 240], [160, 186, 224]], [[178, 202, 236], [140, 170, 216]], [[160, 188, 228], [120, 154, 206]]], tree: [[30, 92, 82], [58, 126, 102]], trunk: [80, 60, 50], roof: [236, 242, 252], tint: 0.98, window: [255, 214, 130], flowers: false, pine: true, top: [26, 74, 170] },
 ]
@@ -58,7 +57,6 @@ export default function PixelScape() {
     const canvas = cv.current!
     const ctx = canvas.getContext('2d')!
     let cols = 0, rows = 0, cell = 3, dpr = 1, raf = 0, visible = true
-    let heat = new Float32Array(0)
     let tops: Int16Array[] = []
     let trees: { c: number; layer: number; h: number; rr: number }[] = []
     let houses: { c: number; wall: RGB }[] = []
@@ -113,7 +111,6 @@ export default function PixelScape() {
       canvas.style.width = `${cols * cell}px`
       canvas.style.height = `${rows * cell}px`
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
-      heat = new Float32Array(cols * rows)
       cache.clear()
       buildTerrain()
     }
@@ -240,7 +237,6 @@ export default function PixelScape() {
       sprite(['.HHH.', 'HSSSH', '.TTT.', 'TTTTT', '.TTT.', '.LLL.', step ? '.L.L.' : '.LLL.', step ? 'L...L' : '..L..'], c0 - 2, y0, pal)
       if (sc.id === 'morning') for (let r = 2; r < 5; r++) dot(c0 - 3, y0 + r, [26, 74, 170]) // backpack
       else if (sc.id === 'spring') { dot(c0 + 4, y0 + 3, PINK); dot(c0 + 5, y0 + 3, GOLD); dot(c0 + 4, y0 + 4, [90, 170, 100]) } // bouquet
-      else if (sc.id === 'rain') { for (let r = 0; r < 2; r++) for (let c = -3 + r; c <= 3 - r; c++) dot(c0 + c, y0 - 3 + r, [198, 58, 33]); dot(c0 + 3, y0 - 1, [60, 60, 70]); for (let r = 0; r < 4; r++) dot(c0 + 3, y0 + r, [60, 60, 70]) } // umbrella
       else if (sc.id === 'winter') { for (let c = -2; c <= 2; c++) dot(c0 + c, y0 + 2, [214, 52, 52]); dot(c0 + 2, y0 + 3, [214, 52, 52]); dot(c0 + 2, y0 + 4, [214, 52, 52]) } // scarf
     }
 
@@ -266,11 +262,14 @@ export default function PixelScape() {
         disc(cols * 0.8, rows * 0.3, 3.2, (d) => mix([255, 226, 120], [255, 190, 90], d))
         halo(cols * 0.8, rows * 0.3, 3.2, 8, [255, 220, 130], 0.4)
         clouds(3, ts, 0.2, [255, 214, 230], 0.95, 2.4, 120)
-      } else if (sc.id === 'rain') {
-        clouds(4, ts, 0.1, [120, 140, 176], 0.97, 3.2, 90)
       } else if (sc.id === 'rainbow') {
         const al = smooth(phase * 3.2) * (1 - smooth((phase - 0.85) * 6))
-        const cx = cols * 0.5, cy = rows * 0.97, R = Math.min(rows * 0.62, cols * 0.3)
+        // the arch's feet are buried in the grass: base line sits just below the back hill at both feet
+        const cx = Math.round(cols * 0.52)
+        const R0 = Math.min(rows * 0.5, cols * 0.28)
+        const foot = (c: number) => tops[0][clamp(Math.round(c), 0, cols - 1)]
+        const cy = Math.max(foot(cx - R0), foot(cx + R0)) + 3
+        const R = Math.min(R0, cy - rows * 0.1)
         const RB: RGB[] = [[226, 60, 60], [250, 140, 40], [250, 200, 40], [70, 180, 90], [60, 130, 230], [130, 80, 200]]
         RB.forEach((col, k) => {
           const rad = R - k * 1.7
@@ -294,18 +293,22 @@ export default function PixelScape() {
       ctx.drawImage(g.ground, 0, 0, W, H)
 
       // ----- foreground story elements
-      if (sc.id === 'rain') {
-        const n = Math.round(cols * 0.45)
-        for (let i = 0; i < n; i++) {
-          const x = (hash(i, 7) * cols + ts * 0.012) % cols
-          const y = ((ts * (0.05 + hash(i, 8) * 0.03) + hash(i, 9) * rows) % rows)
-          dot(x, y, [60, 100, 190], 0.85); dot(x - 0.4, y - 1, [60, 100, 190], 0.5)
+      if (sc.id === 'rainbow') {
+        // bright flowers sprout along the grass one after another and sway once grown
+        const BLOOM: RGB[] = [PINK, GOLD, [255, 96, 96], [255, 255, 255], [120, 170, 255], [255, 150, 60]]
+        const nf = Math.round(cols / 7)
+        for (let i = 0; i < nf; i++) {
+          const c = Math.round(hash(i, 31) * (cols - 6)) + 3
+          const gr = smooth(clamp(phase * 3.2 - hash(i, 32) * 2.2))
+          if (gr <= 0.02) continue
+          const base = tops[2][c], hgt = Math.round(gr * (4 + hash(i, 33) * 3))
+          const sway = gr > 0.95 ? Math.sin(ts * 0.002 + i) * 0.8 : 0
+          for (let h = 0; h < hgt; h++) dot(c + sway * (h / Math.max(1, hgt)), base - h, [66, 168, 84])
+          if (hgt >= 3) {
+            const bc = BLOOM[i % BLOOM.length], tx = c + sway, ty = base - hgt
+            dot(tx - 1, ty, bc); dot(tx + 1, ty, bc); dot(tx, ty - 1, bc); dot(tx, ty + 1, bc); dot(tx, ty, [255, 214, 80])
+          }
         }
-        for (let i = 0; i < 7; i++) { const t = ((ts * 0.002 + i * 0.37) % 1); const x = hash(i, 21) * cols, y = rows * 0.93; halo(x, y, t * 3, t * 3 + 1, [90, 130, 210], 0.6 * (1 - t)) }
-        // lightning flash
-        const fl = Math.sin(ts * 0.0007) > 0.985 ? 0.25 : 0
-        if (fl) { ctx.globalAlpha = fl; ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cols * cell, rows * cell) }
-      } else if (sc.id === 'rainbow') {
         for (let i = 0; i < 14; i++) { const t = (ts * 0.0006 + hash(i, 5)) % 1; dot(hash(i, 6) * cols, rows * (0.55 + hash(i, 4) * 0.35), [120, 170, 240], Math.sin(t * Math.PI) * 0.8) }
       } else if (sc.id === 'spring') {
         falling(Math.round(cols * 0.28), ts, 0.006, 0.006, 5, 0.004, [[255, 140, 190], [255, 182, 214], [244, 120, 170]], 0.95, 5)
@@ -326,19 +329,6 @@ export default function PixelScape() {
       }
     }
 
-    const heatPaint = () => {
-      ctx.globalAlpha = 1
-      for (let i = 0; i < heat.length; i++) {
-        const h = heat[i]
-        if (h <= 0.03) { heat[i] = 0; continue }
-        ctx.globalAlpha = Math.min(0.9, h)
-        ctx.fillStyle = rgb(mix(GOLD, PINK, h))
-        ctx.fillRect((i % cols) * cell, ((i / cols) | 0) * cell, cell - 1, cell - 1)
-        heat[i] = h * 0.95
-      }
-      ctx.globalAlpha = 1
-    }
-
     const frame = (ts: number) => {
       ctx.clearRect(0, 0, cols * cell, rows * cell)
       if (nxt < 0 && ts - sceneStart > SCENE_MS) { nxt = (cur + 1) % SCENES.length; fadeStart = ts }
@@ -355,7 +345,6 @@ export default function PixelScape() {
       }
       SA = 1
       traveller(ts, SCENES[who])
-      heatPaint()
     }
     const loop = (ts: number) => { if (visible) frame(ts); raf = requestAnimationFrame(loop) }
     const still = () => { ctx.clearRect(0, 0, cols * cell, rows * cell); drawScene(0, 1, 30000, 0.5); SA = 1; traveller(30000, SCENES[0]) }
@@ -368,26 +357,13 @@ export default function PixelScape() {
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting })
     io.observe(canvas)
 
-    const move = (e: PointerEvent) => {
-      const b = canvas.getBoundingClientRect()
-      const c = Math.floor((e.clientX - b.left) / cell), r = Math.floor((e.clientY - b.top) / cell)
-      const R = 6
-      for (let dr = -R; dr <= R; dr++) for (let dc = -R; dc <= R; dc++) {
-        const cc = c + dc, rr = r + dr
-        if (cc < 0 || rr < 0 || cc >= cols || rr >= rows) continue
-        const v = 1 - Math.hypot(dc, dr) / (R + 0.5)
-        if (v > 0) heat[rr * cols + cc] = Math.max(heat[rr * cols + cc], v)
-      }
-    }
-    if (!reduce) canvas.addEventListener('pointermove', move)
-
-    return () => { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); canvas.removeEventListener('pointermove', move) }
+    return () => { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect() }
   }, [reduce])
 
   return (
     <div ref={wrap} className="relative mt-auto h-[25svh] min-h-[170px] w-full overflow-hidden">
       <canvas ref={cv} className="absolute bottom-0 left-0 block" role="img"
-        aria-label="Animated pixel countryside telling four short chapters: a morning walk, spring blossoms, golden hour and a winter aurora. Move the pointer over it to paint pixels." />
+        aria-label="Animated pixel countryside telling four short chapters: a morning walk, spring blossoms, a rainbow with growing flowers and a winter aurora." />
     </div>
   )
 }

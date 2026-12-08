@@ -30,7 +30,7 @@ export const projects: Project[] = [
     title: 'Project Management Tool: Designing a single home for managing projects',
     kind: 'Web app',
     blurb:
-      'Our teams needed a single, dependable home for managing projects. I designed an internal web app that helps teams plan, organize and track their work so tasks get completed on time with an intuitive, easy-to-navigate experience that simplifies the complexity of project management.',
+      'Our teams needed a single, dependable home for managing projects. I designed an internal web app that helps teams plan, organize and track their work with an easy-to-navigate experience that simplifies the complexity of project management.',
     url: 'https://www.behance.net/gallery/244242147/Project-Management-Tool',
     color: '#FFD9D2',
     tags: ['Product design', 'User flows', 'Wireframing', 'Design system'],
@@ -42,7 +42,7 @@ export const projects: Project[] = [
     title: 'IMS Care: Shaping an all-in-one patient portal',
     kind: 'Web, tablet, mobile app & mobile browser',
     blurb:
-      'An all-in-one portal that helps patients manage their healthcare: scheduling appointments, messaging providers, paying bills and accessing medical documents. It works across web, tablet, mobile app and mobile browser.',
+      'An all-in-one portal that helps patients manage their healthcare: scheduling appointments, messaging providers, paying bills and accessing medical documents.',
     url: 'https://www.behance.net/gallery/244242865/Patient-Portal',
     color: '#DCE4F7',
     tags: ['Product design', 'Cross-platform', 'Developer hand-off'],
@@ -66,7 +66,7 @@ export const projects: Project[] = [
     title: 'Meditab Employee Management: Designing an internal portal for everyday work',
     kind: 'Internal tool',
     blurb:
-      'An internal portal that simplifies the daily operations of managing employees, from logging work hours and requesting time off to assigning tasks and running performance reviews. It also supports workplace culture through recognition and community features.',
+      'An internal portal that simplifies the daily operations of managing employees, from logging work hours and requesting time off to assigning tasks and running performance reviews.',
     url: 'https://www.behance.net/gallery/244241547/Employee-Portal',
     color: '#E3E4EA',
     tags: ['Product design', 'Internal tool', 'Wireframing'],

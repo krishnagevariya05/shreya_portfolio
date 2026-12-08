@@ -41,7 +41,7 @@ function Row({ p, i }: { p: Project; i: number }) {
             <motion.img src={p.image} alt={`${p.title} — cover`} loading="lazy" className="absolute inset-0 h-full w-full object-cover object-center" animate={{ scale: over ? 1.04 : 1 }} transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }} />
           </span>
           <motion.span aria-hidden style={{ x: sx, y: sy }} animate={{ opacity: over ? 1 : 0, scale: over ? 1 : 0.4 }} className="pointer-events-none absolute left-0 top-0 z-10 hidden lg:block">
-            <span className="absolute -left-7 -top-7 grid h-14 w-14 place-items-center rounded-full bg-ink text-2xl text-paper">→</span>
+            <span className="absolute -left-7 -top-7 grid h-14 w-14 place-items-center rounded-full bg-ink text-paper"><svg viewBox="0 0 24 24" className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M3.5 12h16.5M13.5 5.5 20 12l-6.5 6.5" /></svg></span>
           </motion.span>
         </a>
       </article>
@@ -53,7 +53,7 @@ export default function Work() {
   return (
     <section id="work" className="mx-auto max-w-[1400px] scroll-mt-24 px-5 pb-12 pt-20 sm:px-6 sm:pb-16 sm:pt-28">
       <Reveal>
-        <h2 className="font-grotesk text-4xl font-medium tracking-tight sm:text-5xl"><span aria-hidden className="mr-4 text-[0.75em]">📌</span>Selected work</h2>
+        <h2 className="flex items-center gap-3 font-grotesk text-3xl font-medium leading-none tracking-tight sm:text-4xl"><span aria-hidden className="grid h-[1.1em] w-[1.1em] place-items-center text-[0.8em] leading-none">📌</span>Selected work</h2>
       </Reveal>
       <div className="mt-6 sm:mt-8">
         {projects.map((p, i) => <Row key={p.id} p={p} i={i} />)}

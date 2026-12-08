@@ -45,3 +45,7 @@ html[data-no-trail] .trail-canvas { opacity: 0 !important; }
 @media (pointer: fine) {
   html.custom-cursor, html.custom-cursor * { cursor: none !important; }
 }
+
+@layer base {
+  button, input, textarea, select { color: inherit; font: inherit; }
+}

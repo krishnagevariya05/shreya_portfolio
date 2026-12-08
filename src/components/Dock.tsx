@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { profile } from '../data'
 
 const btn = 'group relative grid h-11 w-11 place-items-center rounded-full text-ink transition hover:bg-lilac hover:text-white focus-visible:bg-lilac focus-visible:text-white'
@@ -8,6 +8,28 @@ const tip = 'pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 whit
 export default function Dock() {
   const [copied, setCopied] = useState(false)
   const timer = useRef<number>(0)
+  const navRef = useRef<HTMLElement>(null)
+
+  // Floats at the bottom of the screen; when the footer's slot comes into view it rides up into that row.
+  useEffect(() => {
+    let raf = 0
+    const place = () => {
+      raf = 0
+      const el = navRef.current
+      if (!el) return
+      const slot = document.getElementById('dock-slot')
+      const floating = innerHeight - el.offsetHeight - 16
+      const top = slot ? Math.min(floating, slot.getBoundingClientRect().top + (slot.offsetHeight - el.offsetHeight) / 2) : floating
+      el.style.top = `${top}px`
+    }
+    const queue = () => { if (!raf) raf = requestAnimationFrame(place) }
+    place()
+    addEventListener('scroll', queue, { passive: true })
+    addEventListener('resize', queue)
+    const ro = new ResizeObserver(queue)
+    ro.observe(document.body)
+    return () => { cancelAnimationFrame(raf); removeEventListener('scroll', queue); removeEventListener('resize', queue); ro.disconnect() }
+  }, [])
 
   const copy = async () => {
     try {
@@ -23,10 +45,10 @@ export default function Dock() {
   }
 
   return (
-    <nav aria-label="Quick links" className="fixed bottom-4 left-1/2 z-[70] -translate-x-1/2">
+    <nav ref={navRef} aria-label="Quick links" className="fixed left-1/2 top-[calc(100svh-72px)] z-[70] -translate-x-1/2">
       <div className="flex items-center gap-1 rounded-full border border-ink/10 bg-white/70 p-1.5 shadow-[0_10px_30px_rgba(10,10,10,.12)] backdrop-blur-xl">
         <button onClick={copy} aria-label={`Copy email address ${profile.email}`} className={btn}>
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><rect x="3" y="5" width="18" height="14" rx="2.5" /><path d="m4 7 8 6 8-6" /></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><rect x="3" y="5" width="18" height="14" rx="3.4" /><path d="M4.6 8 10.8 13a2 2 0 0 0 2.4 0L19.4 8" /></svg>
           <span className={tip}>{copied ? 'Copied!' : profile.email}</span>
         </button>
         <span className="sr-only" role="status">{copied ? 'Email address copied' : ''}</span>
@@ -41,7 +63,7 @@ export default function Dock() {
         </a>
 
         <button onClick={() => scrollTo({ top: 0, behavior: 'smooth' })} className="ml-1 flex h-11 items-center gap-1.5 rounded-full bg-ink/5 px-4 text-sm font-medium text-ink transition hover:bg-lilac hover:text-white focus-visible:bg-lilac focus-visible:text-white">
-          <span aria-hidden>↑</span> Top
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M12 20.5V4M5 10.5 12 4l7 6.5" /></svg> Top
         </button>
       </div>
     </nav>

@@ -17,7 +17,7 @@ export default function Nav() {
   const goHome = () => { close(); scrollTo({ top: 0, behavior: 'smooth' }) }
 
   return (
-    <header className={`sticky top-0 z-40 transition-all duration-300 ${scrolled || open ? 'border-b border-ink/10 bg-paper/75 shadow-[0_8px_30px_rgba(10,10,10,.05)] backdrop-blur-md backdrop-saturate-125' : 'border-b border-transparent bg-paper'}`}>
+    <header className={`sticky top-0 z-40 transition-all duration-300 ${scrolled || open ? 'border-b border-white/70 bg-paper/55 shadow-[0_1px_0_rgba(10,10,10,.05),0_10px_24px_-18px_rgba(10,10,10,.25)] backdrop-blur-[6px]' : 'border-b border-transparent bg-paper'}`}>
       <nav aria-label="Primary" className="mx-auto flex h-16 max-w-[1400px] items-center justify-between px-4 sm:px-6">
         <div className="flex items-center gap-2">
           <Link to="/" onClick={goHome} aria-label="Home" className="group grid h-10 w-10 place-items-center">
@@ -35,7 +35,7 @@ export default function Nav() {
           <div className="hidden items-center gap-1 md:flex">
             <Link to="/#work" className={link}>Work</Link>
             <NavLink to="/about" className={link}>About</NavLink>
-            <a href={profile.resume} target="_blank" rel="noopener noreferrer" className={link}>Resume</a>
+            <a href={profile.resume} target="_blank" rel="noopener noreferrer" className={link}>My Resume</a>
           </div>
           <button onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label="Menu"
             className="grid h-10 w-10 place-items-center rounded-full border border-ink/15 bg-white md:hidden">
@@ -52,7 +52,7 @@ export default function Nav() {
           {[['/#work', 'Work'], ['/about', 'About']].map(([to, l]) => (
             <Link key={to} to={to} onClick={close} className="block rounded-xl px-3 py-3 text-lg font-medium hover:bg-white/60 hover:text-coral">{l}</Link>
           ))}
-          <a href={profile.resume} target="_blank" rel="noopener noreferrer" onClick={close} className="block rounded-xl px-3 py-3 text-lg font-medium hover:bg-white/60 hover:text-coral">Resume</a>
+          <a href={profile.resume} target="_blank" rel="noopener noreferrer" onClick={close} className="block rounded-xl px-3 py-3 text-lg font-medium hover:bg-white/60 hover:text-coral">My Resume</a>
         </div>
       )}
     </header>
