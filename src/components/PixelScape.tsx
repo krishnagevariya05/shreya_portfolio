@@ -129,7 +129,7 @@ export default function PixelScape() {
         const depth = r - tops[layer][c]
         const col = mix(s.hills[layer][0], s.hills[layer][1], depth / Math.min(rows - tops[layer][c], 12))
         const edge = layer === 0 ? Math.min(1, 0.6 + depth * 0.14) : 1
-        const bottom = smooth((rows - 1 - r) / (rows * 0.14)) // melts into the next section
+        const bottom = 1 // solid all the way down: the belt ends on a crisp straight line
         px(x, c, r, rgb(col, 0.95 + hash(c, r) * 0.08), edge * bottom)
       }
       houses.forEach((h) => {
@@ -329,8 +329,12 @@ export default function PixelScape() {
       }
     }
 
+    // nothing is ever drawn past the last pixel row: the belt ends on one straight line
+    const clipEnd = () => { ctx.save(); ctx.beginPath(); ctx.rect(0, 0, cols * cell, rows * cell - 1); ctx.clip() }
+
     const frame = (ts: number) => {
       ctx.clearRect(0, 0, cols * cell, rows * cell)
+      clipEnd()
       if (nxt < 0 && ts - sceneStart > SCENE_MS) { nxt = (cur + 1) % SCENES.length; fadeStart = ts }
       let who = cur
       const phase = clamp((ts - sceneStart) / SCENE_MS)
@@ -345,9 +349,10 @@ export default function PixelScape() {
       }
       SA = 1
       traveller(ts, SCENES[who])
+      ctx.restore()
     }
     const loop = (ts: number) => { if (visible) frame(ts); raf = requestAnimationFrame(loop) }
-    const still = () => { ctx.clearRect(0, 0, cols * cell, rows * cell); drawScene(0, 1, 30000, 0.5); SA = 1; traveller(30000, SCENES[0]) }
+    const still = () => { ctx.clearRect(0, 0, cols * cell, rows * cell); clipEnd(); drawScene(0, 1, 30000, 0.5); SA = 1; traveller(30000, SCENES[0]); ctx.restore() }
 
     size()
     if (reduce) still(); else raf = requestAnimationFrame(loop)

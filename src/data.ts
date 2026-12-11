@@ -27,51 +27,39 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: '01',
-    title: 'Project Management Tool: Designing a single home for managing projects',
+    title: 'Project Management Tool: One place to keep work moving',
     kind: 'Web app',
     blurb:
-      'Our teams needed a single, dependable home for managing projects. I designed an internal web app that helps teams plan, organize and track their work with an easy-to-navigate experience that simplifies the complexity of project management.',
+      'Our teams needed a single, dependable home for managing projects. We designed an easy-to-navigate web app for planning, tracking and collaborating, with reporting and goal setting built in.',
     url: 'https://www.behance.net/gallery/244242147/Project-Management-Tool',
     color: '#FFD9D2',
-    tags: ['Product design', 'User flows', 'Wireframing', 'Design system'],
-    image: '/work/project-management.jpg',
+    tags: ['Product design', 'User flows', 'Design system'],
+    image: '/work/project-management-v2.jpg',
     bg: 'linear-gradient(135deg,#F2C0B0 0%,#E0694B 55%,#C63A21 100%)',
   },
   {
     id: '02',
-    title: 'IMS Care: Shaping an all-in-one patient portal',
+    title: 'IMS Care: Healthcare, all in one place',
     kind: 'Web, tablet, mobile app & mobile browser',
     blurb:
       'An all-in-one portal that helps patients manage their healthcare: scheduling appointments, messaging providers, paying bills and accessing medical documents.',
     url: 'https://www.behance.net/gallery/244242865/Patient-Portal',
     color: '#DCE4F7',
     tags: ['Product design', 'Cross-platform', 'Developer hand-off'],
-    image: '/work/ims-care.jpg',
+    image: '/work/ims-care-v2.jpg',
     bg: 'linear-gradient(135deg,#BFD0F2 0%,#5C86DA 55%,#1A4AAA 100%)',
   },
   {
     id: '03',
-    title: 'Vaccine Reminder App: Making family vaccinations easy to keep track of',
+    title: 'Vaccine Reminder App: Helping families never miss a dose',
     kind: 'Mobile app',
     blurb:
       'A mobile app for parents and guardians to manage vaccination schedules, featuring multiple child profiles, auto-generated timelines, dose tracking with proof upload, and timely reminders.',
     url: 'https://www.behance.net/gallery/244240503/Vaccine-Reminder-App',
     color: '#FFEDEA',
     tags: ['Product design', 'Mobile app', 'User flows'],
-    image: '/work/vaccine.jpg',
+    image: '/work/vaccine-v2.jpg',
     bg: 'linear-gradient(135deg,#FFE0EE 0%,#FF9FCF 55%,#E86AA8 100%)',
-  },
-  {
-    id: '04',
-    title: 'Meditab Employee Management: Designing an internal portal for everyday work',
-    kind: 'Internal tool',
-    blurb:
-      'An internal portal that simplifies the daily operations of managing employees, from logging work hours and requesting time off to assigning tasks and running performance reviews.',
-    url: 'https://www.behance.net/gallery/244241547/Employee-Portal',
-    color: '#E3E4EA',
-    tags: ['Product design', 'Internal tool', 'Wireframing'],
-    image: '/work/employee.jpg',
-    bg: 'linear-gradient(135deg,#F3DDB5 0%,#E0A04A 55%,#B8701F 100%)',
   },
 ]
 
@@ -81,3 +69,8 @@ export const toolbox = [
   'Usability testing', 'Graphic design', 'Branding', 'Visual storytelling', 'Interaction design',
 ]
 
+
+export const experience = [
+  { role: 'UI/UX Designer', company: 'Meditab Software Inc.', date: 'Dec 2023 – Present' },
+  { role: 'UI/UX Design Intern', company: 'WebEarl Technologies', date: 'May 2023 – Jun 2023' },
+]

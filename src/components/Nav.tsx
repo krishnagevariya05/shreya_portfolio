@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import { profile } from '../data'
 
 const link = 'rounded-full border border-transparent px-4 py-2 text-[15px] font-medium text-ink transition hover:text-coral hover:border-white/70 hover:bg-white/45 hover:shadow-[0_6px_20px_rgba(10,10,10,.08),inset_0_1px_0_rgba(255,255,255,.9)] hover:backdrop-blur-md'
@@ -14,7 +14,22 @@ export default function Nav() {
     return () => removeEventListener('scroll', f)
   }, [])
   const close = () => setOpen(false)
-  const goHome = () => { close(); scrollTo({ top: 0, behavior: 'smooth' }) }
+  const { pathname } = useLocation()
+  // On the home page these scroll smoothly in place and keep the address bar in step; elsewhere the router takes over.
+  const goHome = (e: React.MouseEvent) => {
+    close()
+    if (pathname === '/') { e.preventDefault(); history.replaceState(history.state, '', '/') }
+    scrollTo({ top: 0, behavior: 'smooth' })
+  }
+  const goWork = (e: React.MouseEvent) => {
+    close()
+    const w = document.getElementById('work')
+    if (pathname === '/' && w) {
+      e.preventDefault()
+      history.replaceState(history.state, '', '/#work')
+      w.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+  }
 
   return (
     <header className={`sticky top-0 z-40 transition-all duration-300 ${scrolled || open ? 'border-b border-white/70 bg-paper/55 shadow-[0_1px_0_rgba(10,10,10,.05),0_10px_24px_-18px_rgba(10,10,10,.25)] backdrop-blur-[6px]' : 'border-b border-transparent bg-paper'}`}>
@@ -33,7 +48,7 @@ export default function Nav() {
 
         <div className="flex items-center gap-2">
           <div className="hidden items-center gap-1 md:flex">
-            <Link to="/#work" className={link}>Work</Link>
+            <Link to="/#work" onClick={goWork} className={link}>Work</Link>
             <NavLink to="/about" className={link}>About</NavLink>
             <a href={profile.resume} target="_blank" rel="noopener noreferrer" className={link}>My Resume</a>
           </div>
@@ -50,7 +65,7 @@ export default function Nav() {
       {open && (
         <div className="border-t border-ink/10 px-4 pb-4 pt-2 md:hidden">
           {[['/#work', 'Work'], ['/about', 'About']].map(([to, l]) => (
-            <Link key={to} to={to} onClick={close} className="block rounded-xl px-3 py-3 text-lg font-medium hover:bg-white/60 hover:text-coral">{l}</Link>
+            <Link key={to} to={to} onClick={to === '/#work' ? goWork : close} className="block rounded-xl px-3 py-3 text-lg font-medium hover:bg-white/60 hover:text-coral">{l}</Link>
           ))}
           <a href={profile.resume} target="_blank" rel="noopener noreferrer" onClick={close} className="block rounded-xl px-3 py-3 text-lg font-medium hover:bg-white/60 hover:text-coral">My Resume</a>
         </div>

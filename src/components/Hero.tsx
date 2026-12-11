@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { motion } from 'framer-motion'
 import { profile } from '../data'
-import Sticker from './Sticker'
+import { FloatSticker } from './Sticker'
 import PixelScape from './PixelScape'
 
 // Letters jump when hovered.
@@ -30,6 +30,12 @@ export default function Hero() {
   return (
     <section ref={bounds} className="relative flex min-h-[calc(100svh-4rem)] flex-col overflow-hidden">
       <div className="relative z-10 mx-auto flex w-full max-w-[1400px] flex-1 flex-col justify-center px-5 pb-6 pt-6 text-center sm:px-6">
+        <motion.img
+          src="/stickers/smiley.png" alt="" aria-hidden draggable={false}
+          className="pointer-events-none mx-auto mb-5 hidden h-[68px] w-[68px] select-none object-contain md:block"
+          animate={{ y: [0, -8, 0], rotate: [-6, 6, -6] }}
+          transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut' }}
+        />
         <h1 aria-label="A Product Designer crafting clean, delightful user experiences that feel human and effortless." className="relative mx-auto max-w-[46rem] min-[1500px]:max-w-[60rem] text-[clamp(2.2rem,5.2vw,4.7rem)] font-grotesk font-medium leading-[1.1] tracking-tight">
           <motion.span className="block font-grotesk" {...rise(0)}>
             <Letters text="A Product Designer crafting clean, delightful user experiences that feel" />
@@ -41,12 +47,10 @@ export default function Hero() {
             </svg>
           </motion.span>
         </h1>
-      <Sticker label="star" pos="left-[11%] top-[5%]" size="h-12 w-12" bounds={bounds}><svg viewBox="0 0 48 48" className="h-full w-full" fill="none" strokeLinecap="round" strokeLinejoin="round"><path d="M24 4 C26 16 32 22 44 24 C32 27 26 32 24 44 C22 32 16 27 4 24 C16 22 22 16 24 4Z" stroke="#1A4AAA" strokeWidth="2.6" fill="#FFC531" fillOpacity=".55"/></svg></Sticker>
-      <Sticker label="smiley" pos="right-[6%] top-[14%]" size="h-14 w-14" bounds={bounds}><svg viewBox="0 0 48 48" className="h-full w-full" fill="none" strokeLinecap="round" strokeLinejoin="round"><circle cx="24" cy="24" r="19" stroke="#1A4AAA" strokeWidth="2.6" fill="#FFC531" fillOpacity=".7"/><path d="M16 19 L16 23 M32 19 L32 23" stroke="#1A4AAA" strokeWidth="3"/><path d="M14 29 C18 38 30 38 34 29" stroke="#C63A21" strokeWidth="2.6"/></svg></Sticker>
-      <Sticker label="arrow" pos="left-[3%] top-[34%]" size="h-14 w-14" bounds={bounds}><svg viewBox="0 0 48 48" className="h-full w-full" strokeLinejoin="round"><path d="M10 4 L10 38 L19 30 L26 44 L33 41 L26 27 L38 27 Z" fill="#1A4AAA" /><path d="M14 12 L14 28" stroke="#fff" strokeWidth="2" strokeLinecap="round" opacity=".5" /></svg></Sticker>
-      <Sticker label="bolt" pos="right-[5%] top-[46%]" size="h-12 w-12" bounds={bounds}><svg viewBox="0 0 48 48" className="h-full w-full" fill="none" strokeLinecap="round" strokeLinejoin="round"><path d="M28 4 L10 28 H22 L18 44 L38 18 H26 Z" stroke="#C63A21" strokeWidth="2.6" fill="#FFC531" fillOpacity=".7"/></svg></Sticker>
-      <Sticker label="squiggle" pos="left-[14%] bottom-[8%]" size="h-13 w-13" bounds={bounds}><svg viewBox="0 0 48 48" className="h-full w-full" fill="none" strokeLinecap="round" strokeLinejoin="round"><path d="M4 30 C10 14 16 14 20 28 S30 40 34 22 S42 12 44 18" stroke="#1A4AAA" strokeWidth="3"/><circle cx="40" cy="38" r="3" fill="#C63A21"/></svg></Sticker>
-      <Sticker label="spiral" pos="right-[12%] bottom-[22%]" size="h-13 w-13" bounds={bounds}><svg viewBox="0 0 48 48" className="h-full w-full" fill="none" strokeLinecap="round" strokeLinejoin="round"><path d="M24 24 C24 20 29 20 29 25 C29 32 18 32 18 23 C18 13 34 13 34 25 C34 38 12 38 12 22" stroke="#1A4AAA" strokeWidth="2.6"/><path d="M40 8 L40 15 M36.5 11.5 L43.5 11.5" stroke="#C63A21" strokeWidth="2.6"/></svg></Sticker>
+      <FloatSticker src="/stickers/flower.png" pos="left-[12%] bottom-[31%]" size={62} delay={0.4} dur={4.8} />
+      <FloatSticker src="/stickers/burst.png" pos="right-[12%] top-[29%]" size={56} delay={0.9} dur={3.8} />
+      <FloatSticker src="/stickers/star.png" pos="left-[12%] top-[21%]" size={60} delay={0.2} dur={4.4} />
+      <FloatSticker src="/stickers/squig.png" pos="right-[13%] bottom-[29%]" size={76} delay={0.6} dur={5} />
         <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.7 }} className="font-dm mx-auto mt-24 max-w-2xl text-base leading-relaxed text-ink sm:text-lg min-[1500px]:max-w-3xl min-[1500px]:text-xl">
           {profile.intro}
         </motion.p>
