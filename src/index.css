@@ -49,13 +49,13 @@
 .fs-body { font-size: var(--fs-body); } .fs-sm { font-size: var(--fs-sm); } .fs-cap { font-size: var(--fs-cap); } .fs-nav { font-size: var(--fs-nav); }
 img, svg, video { max-width: 100%; }
 
-html { scroll-behavior: smooth; background: var(--color-paper); }
+html { scroll-behavior: smooth; background: var(--color-paper); overflow-x: clip; }
 body {
   background: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip; /* not hidden: hidden makes iOS Safari detach fixed bars from the top edge */
 }
 ::selection { background: var(--color-lime); }
 :focus-visible { outline: 2px solid var(--color-coral); outline-offset: 3px; border-radius: 6px; }
