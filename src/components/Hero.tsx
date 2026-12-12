@@ -28,16 +28,16 @@ export default function Hero() {
   const rise = (delay: number) => ({ initial: { opacity: 0, y: 36 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] as const } })
 
   return (
-    <section ref={bounds} className="relative flex min-h-[calc(100svh-4rem)] flex-col overflow-hidden">
-      <div className="relative z-10 mx-auto flex w-full max-w-[1400px] flex-1 flex-col justify-center px-5 pb-6 pt-6 text-center sm:px-6">
+    <section ref={bounds} className="relative flex min-h-[calc(100svh-var(--nav-h))] flex-col overflow-hidden">
+      <div className="wrap relative z-10 flex flex-1 flex-col justify-center pb-6 pt-6 text-center">
         <motion.img
           src="/stickers/smiley.png" alt="" aria-hidden draggable={false}
-          className="pointer-events-none mx-auto mb-5 hidden h-[68px] w-[68px] select-none object-contain md:block"
+          className="pointer-events-none mx-auto mb-4 hidden h-[clamp(52px,5vw,68px)] w-[clamp(52px,5vw,68px)] select-none object-contain md:block"
           animate={{ y: [0, -8, 0], rotate: [-6, 6, -6] }}
           transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut' }}
         />
-        <h1 aria-label="A Product Designer crafting clean, delightful user experiences that feel human and effortless." className="relative mx-auto max-w-[46rem] min-[1500px]:max-w-[60rem] text-[clamp(2.2rem,5.2vw,4.7rem)] font-grotesk font-medium leading-[1.1] tracking-tight">
-          <motion.span className="block font-grotesk" {...rise(0)}>
+        <h1 aria-label="A Product Designer crafting clean, delightful user experiences that feel human and effortless." className="relative mx-auto max-w-[58rem] min-[1500px]:max-w-[64rem] fs-hero font-grotesk font-medium leading-[1.1] tracking-tight">
+          <motion.span className="block font-grotesk [text-wrap:balance]" {...rise(0)}>
             <Letters text="A Product Designer crafting clean, delightful user experiences that feel" />
           </motion.span>
           <motion.span className="relative mt-1 inline-block font-serif italic text-lilac" {...rise(0.15)}>
@@ -51,7 +51,7 @@ export default function Hero() {
       <FloatSticker src="/stickers/burst.png" pos="right-[12%] top-[29%]" size={56} delay={0.9} dur={3.8} />
       <FloatSticker src="/stickers/star.png" pos="left-[12%] top-[21%]" size={60} delay={0.2} dur={4.4} />
       <FloatSticker src="/stickers/squig.png" pos="right-[13%] bottom-[29%]" size={76} delay={0.6} dur={5} />
-        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.7 }} className="font-dm mx-auto mt-24 max-w-2xl text-base leading-relaxed text-ink sm:text-lg min-[1500px]:max-w-3xl min-[1500px]:text-xl">
+        <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.7 }} className="font-dm fs-lg mx-auto mt-[clamp(2rem,4.5vw,5rem)] max-w-2xl leading-relaxed text-ink min-[1500px]:max-w-3xl">
           {profile.intro}
         </motion.p>
       </div>

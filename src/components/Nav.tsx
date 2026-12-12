@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { profile } from '../data'
 
-const link = 'rounded-full border border-transparent px-4 py-2 text-[15px] font-medium text-ink transition hover:text-coral hover:border-white/70 hover:bg-white/45 hover:shadow-[0_6px_20px_rgba(10,10,10,.08),inset_0_1px_0_rgba(255,255,255,.9)] hover:backdrop-blur-md'
+const link = 'rounded-full border border-transparent px-4 py-2 fs-nav font-medium text-ink transition hover:text-coral hover:border-white/70 hover:bg-white/45 hover:shadow-[0_6px_20px_rgba(10,10,10,.08),inset_0_1px_0_rgba(255,255,255,.9)] hover:backdrop-blur-md'
 
 // Full-width bar: logo left, links centred, pill CTA right. Turns to frosted glass once you scroll.
 export default function Nav() {
@@ -32,8 +32,8 @@ export default function Nav() {
   }
 
   return (
-    <header className={`sticky top-0 z-40 transition-all duration-300 ${scrolled || open ? 'border-b border-white/70 bg-paper/55 shadow-[0_1px_0_rgba(10,10,10,.05),0_10px_24px_-18px_rgba(10,10,10,.25)] backdrop-blur-[6px]' : 'border-b border-transparent bg-paper'}`}>
-      <nav aria-label="Primary" className="mx-auto flex h-16 max-w-[1400px] items-center justify-between px-4 sm:px-6">
+    <header className={`sticky top-0 z-40 transition-all duration-300 before:absolute before:inset-x-0 before:bottom-full before:h-60 before:bg-paper ${scrolled || open ? 'border-b border-white/70 bg-paper/95 shadow-[0_1px_0_rgba(10,10,10,.05),0_10px_24px_-18px_rgba(10,10,10,.25)] backdrop-blur-[6px] md:bg-paper/55' : 'border-b border-transparent bg-paper'}`}>
+      <nav aria-label="Primary" className="wrap flex h-[var(--nav-h)] items-center justify-between">
         <div className="flex items-center gap-2">
           <Link to="/" onClick={goHome} aria-label="Home" className="group grid h-10 w-10 place-items-center">
             <span className="block transition-transform duration-500 ease-out group-hover:rotate-180"><svg viewBox="0 0 48 48" className="h-8 w-8" aria-hidden>
@@ -54,20 +54,21 @@ export default function Nav() {
           </div>
           <button onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label="Menu"
             className="grid h-10 w-10 place-items-center rounded-full border border-ink/15 bg-white md:hidden">
-            <span className="relative block h-3 w-4">
-              <span className={`absolute left-0 top-0 h-0.5 w-4 bg-ink transition ${open ? 'translate-y-[5px] rotate-45' : ''}`} />
-              <span className={`absolute left-0 top-[10px] h-0.5 w-4 bg-ink transition ${open ? '-translate-y-[5px] -rotate-45' : ''}`} />
+            <span className="relative block h-3.5 w-5">
+              <span className={`absolute left-0 top-0 h-0.5 w-5 rounded bg-ink transition ${open ? 'translate-y-[6px] rotate-45' : ''}`} />
+              <span className={`absolute left-0 top-[6px] h-0.5 w-5 rounded bg-ink transition ${open ? 'opacity-0' : ''}`} />
+              <span className={`absolute left-0 top-[12px] h-0.5 w-5 rounded bg-ink transition ${open ? '-translate-y-[6px] -rotate-45' : ''}`} />
             </span>
           </button>
         </div>
       </nav>
 
       {open && (
-        <div className="border-t border-ink/10 px-4 pb-4 pt-2 md:hidden">
+        <div className="absolute inset-x-0 top-full border-b border-ink/10 bg-paper px-5 pb-5 pt-2 text-center shadow-[0_24px_40px_-24px_rgba(10,10,10,.3)] md:hidden">
           {[['/#work', 'Work'], ['/about', 'About']].map(([to, l]) => (
-            <Link key={to} to={to} onClick={to === '/#work' ? goWork : close} className="block rounded-xl px-3 py-3 text-lg font-medium hover:bg-white/60 hover:text-coral">{l}</Link>
+            <Link key={to} to={to} onClick={to === '/#work' ? goWork : close} className="block rounded-xl px-3 py-3 text-lg font-medium active:bg-white/60 active:text-coral">{l}</Link>
           ))}
-          <a href={profile.resume} target="_blank" rel="noopener noreferrer" onClick={close} className="block rounded-xl px-3 py-3 text-lg font-medium hover:bg-white/60 hover:text-coral">My Resume</a>
+          <a href={profile.resume} target="_blank" rel="noopener noreferrer" onClick={close} className="block rounded-xl px-3 py-3 text-lg font-medium active:bg-white/60 active:text-coral">My Resume</a>
         </div>
       )}
     </header>

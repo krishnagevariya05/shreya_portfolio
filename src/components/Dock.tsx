@@ -7,6 +7,7 @@ const tip = 'pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 whit
 // Floating bottom dock (modelled on toobajatoi.com): email (click = copy), LinkedIn, Behance, "Top".
 export default function Dock() {
   const [copied, setCopied] = useState(false)
+  const [hit, setHit] = useState(false)
   const timer = useRef<number>(0)
   const navRef = useRef<HTMLElement>(null)
 
@@ -62,7 +63,7 @@ export default function Dock() {
           <span className={tip}>Behance</span>
         </a>
 
-        <button onClick={() => scrollTo({ top: 0, behavior: 'smooth' })} className="ml-1 flex h-11 items-center gap-1.5 rounded-full bg-ink/5 px-4 text-sm font-medium text-ink transition hover:bg-lilac hover:text-white focus-visible:bg-lilac focus-visible:text-white">
+        <button onClick={() => { scrollTo({ top: 0, behavior: 'smooth' }); setHit(true); setTimeout(() => setHit(false), 900) }} className={`ml-1 flex h-11 items-center gap-1.5 rounded-full px-4 text-sm font-medium transition hover:bg-lilac hover:text-white focus-visible:bg-lilac focus-visible:text-white active:bg-lilac active:text-white ${hit ? 'bg-lilac text-white' : 'bg-ink/5 text-ink'}`}>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M12 20.5V4M5 10.5 12 4l7 6.5" /></svg> Top
         </button>
       </div>

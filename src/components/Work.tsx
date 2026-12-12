@@ -17,14 +17,14 @@ function Row({ p, i }: { p: Project; i: number }) {
       <article className="relative h-full overflow-hidden rounded-[28px] bg-white shadow-[0_0_0_1px_rgba(10,10,10,0.08),0_24px_60px_-34px_rgba(10,10,10,0.22)]">
         <span aria-hidden className="absolute inset-0 bg-[#F8F8FB]" />
 
-        <div className="relative grid grid-cols-[minmax(0,1fr)] items-start gap-8 p-5 sm:p-8 lg:grid-cols-[minmax(0,40fr)_minmax(0,56fr)] lg:gap-10 lg:p-16">
+        <div className="relative grid grid-cols-[minmax(0,1fr)] items-start gap-[clamp(1.5rem,3vw,2.5rem)] p-[clamp(20px,5vw,64px)] lg:grid-cols-[minmax(0,40fr)_minmax(0,56fr)]">
           <div className="order-2 flex flex-col lg:order-1">
-            <p className="font-grotesk text-[13px] font-semibold uppercase leading-none tracking-[0.16em] text-ink">{p.id} · {p.kind}</p>
-            <h3 className="mt-5 font-grotesk text-[clamp(1.6rem,2.3vw,2.4rem)] font-light leading-[1.2] tracking-tight text-ink">{p.title}</h3>
-            <p className="font-dm mt-6 max-w-xl text-base leading-[1.9] text-ink min-[1500px]:text-lg">{p.blurb}</p>
+            <p className="flex items-start gap-[0.7em] font-grotesk fs-cap font-semibold uppercase leading-[1.7] tracking-[0.16em] text-ink"><span className="shrink-0">{p.id} ·</span><span>{p.kind}</span></p>
+            <h3 className="mt-5 font-grotesk fs-h3 font-light leading-[1.2] tracking-tight text-ink">{p.title}</h3>
+            <p className="font-dm fs-body mt-6 max-w-xl leading-[1.9] text-ink">{p.blurb}</p>
             <div className="mt-6 flex flex-wrap gap-2">
               {p.tags.map((t) => (
-                <span key={t} className="rounded-full bg-[#F6DDEF] px-3.5 py-1.5 font-dm text-xs font-medium text-ink">{t}</span>
+                <span key={t} className="rounded-full bg-[#F6DDEF] px-3.5 py-1.5 font-dm fs-cap font-medium text-ink">{t}</span>
               ))}
             </div>
           </div>
@@ -52,11 +52,11 @@ function Row({ p, i }: { p: Project; i: number }) {
 
 export default function Work() {
   return (
-    <section id="work" className="mx-auto max-w-[1400px] scroll-mt-0 px-5 pb-12 pt-24 sm:px-6 sm:pb-16">
+    <section id="work" className="wrap scroll-mt-0 pb-[var(--section-y)] pt-[calc(var(--nav-h)+2rem)]">
       <Reveal>
-        <h2 className="flex items-center gap-3 font-grotesk text-3xl font-medium leading-none tracking-tight sm:text-4xl"><span aria-hidden className="grid h-[1.1em] w-[1.1em] place-items-center text-[0.8em] leading-none">📌</span>Selected work</h2>
+        <h2 className="flex items-center gap-3 font-grotesk fs-h2 font-medium leading-none tracking-tight"><span aria-hidden className="grid h-[1.1em] w-[1.1em] place-items-center text-[0.8em] leading-none">📌</span>Selected work</h2>
       </Reveal>
-      <div className="mt-6 grid auto-rows-fr gap-8 sm:mt-8 sm:gap-10">
+      <div className="mt-6 grid auto-rows-fr gap-[clamp(1.5rem,3vw,2.5rem)] sm:mt-8">
         {projects.map((p, i) => <Row key={p.id} p={p} i={i} />)}
       </div>
     </section>

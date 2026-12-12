@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { motion } from 'framer-motion'
 import Reveal from '../components/Reveal'
 import { experience } from '../data'
@@ -108,9 +108,8 @@ function StickerMe() {
 function Experience() {
   return (
     <motion.div
-      className="mx-auto w-[90%] overflow-hidden rounded-2xl bg-white shadow-[0_14px_40px_rgba(10,10,10,0.10)]"
-      initial={{ rotate: 1.4 }}
-      whileHover={{ rotate: 0, y: -6 }}
+      className="mx-auto w-full overflow-hidden rounded-2xl bg-white shadow-[0_14px_40px_rgba(10,10,10,0.10)] transition-[rotate] duration-300 sm:w-[90%] lg:rotate-[1.4deg] lg:hover:rotate-0"
+      whileHover={{ y: -6 }}
       transition={{ type: 'spring', stiffness: 200, damping: 18 }}
     >
       <div className="flex items-center gap-2 border-b border-ink/10 bg-sky/70 px-4 py-2.5">
@@ -122,7 +121,7 @@ function Experience() {
       <ul className="divide-y divide-ink/10 px-4 py-1">
         {experience.map((e) => (
           <li key={e.role} className="group py-3">
-            <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <div className="flex flex-col items-start gap-y-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-x-4">
               <p className="font-dm text-[15px] font-bold">{e.role}</p>
               <p className="font-dm text-[13px]">{e.date}</p>
             </div>
@@ -180,15 +179,19 @@ const pc = (v: number) => `${(v / 460) * 100}%`
 
 function Folder() {
   const [open, setOpen] = useState(false)
-  const enter = () => setOpen(true)
-  const leave = () => setOpen(false)
+  const touch = useRef(false)
+  const enter = (e: React.PointerEvent) => { if (e.pointerType === 'mouse') setOpen(true) }
+  const leave = (e: React.PointerEvent) => { if (e.pointerType === 'mouse') setOpen(false) }
   return (
     <article
       data-cursor="hover"
       tabIndex={0}
-      className="relative mx-auto mt-20 aspect-square w-full max-w-[500px] rounded-3xl border border-ink/15 bg-white outline-none [container-type:inline-size] focus-visible:ring-4 focus-visible:ring-lilac/40"
+      className="relative mx-auto mt-20 aspect-square select-none [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] w-full max-w-[500px] rounded-3xl border border-ink/15 bg-white outline-none [container-type:inline-size] focus-visible:ring-4 focus-visible:ring-lilac/40"
+      onPointerDown={(e) => { touch.current = e.pointerType !== 'mouse' }}
       onPointerEnter={enter}
       onPointerLeave={leave}
+      onClick={() => { if (touch.current) setOpen((o) => !o) }}
+      onContextMenu={(e) => e.preventDefault()}
       onFocus={() => setOpen(true)}
       onBlur={() => setOpen(false)}
     >
@@ -253,6 +256,33 @@ const curiosities: Cur[] = [
 const hideCursor = () => { document.documentElement.dataset.noTrail = '1' }
 const showCursor = () => { delete document.documentElement.dataset.noTrail }
 
+// mouse: hover switches it on/off (and hides the custom cursor). touch: a single tap toggles it.
+function useTapHover(setOn: (f: (v: boolean) => boolean) => void) {
+  const touch = useRef(false)
+  return {
+    onPointerDown: (e: React.PointerEvent) => { touch.current = e.pointerType !== 'mouse' },
+    onPointerEnter: (e: React.PointerEvent) => { if (e.pointerType === 'mouse') { setOn(() => true); hideCursor() } },
+    onPointerLeave: (e: React.PointerEvent) => { if (e.pointerType === 'mouse') { setOn(() => false); showCursor() } },
+    onClick: () => { if (touch.current) setOn((v) => !v) },
+  }
+}
+
+function Plant({ c }: { c: Cur }) {
+  const [on, setOn] = useState(false)
+  const h = useTapHover(setOn)
+  return (
+    <motion.img
+      src={c.src}
+      alt={c.alt}
+      draggable={false}
+      className="hide-cursor h-[120px] w-auto max-w-full sm:h-[160px] cursor-default select-none object-contain mix-blend-multiply lg:absolute lg:left-[var(--l)] lg:top-[var(--t)] lg:h-auto lg:w-[var(--w)]"
+      {...h}
+      style={{ transformOrigin: '50% 0%' }}
+      animate={on ? { rotate: [0, 7, -7, 5, -5, 3, -3, 0] } : { rotate: 0 }}
+      transition={on ? { duration: 3.2, ease: 'easeInOut', repeat: Infinity } : { type: 'spring', stiffness: 120, damping: 12 }}
+    />
+  )
+}
 function Lamp({ c }: { c: Cur }) {
   const [on, setOn] = useState(false)
   // the picture never changes; the light is switched on *inside* the shade (clipped to the lamp's own outline)
@@ -261,9 +291,8 @@ function Lamp({ c }: { c: Cur }) {
   const mask = { WebkitMaskImage: `url(${c.src})`, maskImage: `url(${c.src})`, WebkitMaskSize: '100% 100%', maskSize: '100% 100%' }
   return (
     <div
-      className="hide-cursor relative aspect-[337/583] w-1/2 cursor-default lg:absolute lg:left-[var(--l)] lg:top-[var(--t)] lg:w-[var(--w)]"
-      onPointerEnter={() => { setOn(true); hideCursor() }}
-      onPointerLeave={() => { setOn(false); showCursor() }}
+      className="hide-cursor relative aspect-[337/583] h-[140px] sm:h-[190px] cursor-default lg:absolute lg:left-[var(--l)] lg:top-[var(--t)] lg:h-auto lg:w-[var(--w)]"
+      {...useTapHover(setOn)}
     >
       {/* faint light behind the glass */}
       <motion.span
@@ -293,11 +322,10 @@ function Berries({ c }: { c: Cur }) {
   const drawT = (delay: number, dur: number) => ({ pathLength: { duration: on ? dur : 0.4, ease: 'easeInOut' as const, delay: on ? delay : 0 }, opacity: { duration: 0.3, delay: on ? delay : 0.4 } })
   return (
     <motion.div
-      className="hide-cursor relative w-1/2 cursor-default lg:absolute lg:left-[var(--l)] lg:top-[var(--t)] lg:w-[var(--w)]"
-      onPointerEnter={() => { setOn(true); hideCursor() }}
-      onPointerLeave={() => { setOn(false); showCursor() }}
+      className="hide-cursor relative aspect-square h-[110px] sm:h-[150px] cursor-default lg:absolute lg:left-[var(--l)] lg:top-[var(--t)] lg:h-auto lg:w-[var(--w)]"
+      {...useTapHover(setOn)}
     >
-      <img src={c.src} alt={c.alt} draggable={false} className="w-full select-none mix-blend-multiply" />
+      <img src={c.src} alt={c.alt} draggable={false} className="h-full w-full select-none object-contain mix-blend-multiply" />
       <svg viewBox="0 0 100 100" className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" fill="none" strokeLinecap="round" strokeLinejoin="round">
         <defs><clipPath id="bowl"><circle cx="50" cy="50" r="42" /></clipPath></defs>
         {/* chocolate: one wide ribbon leaving the cup's mouth, arcing like a swan's neck into the bowl (drawn behind the cup) */}
@@ -332,7 +360,8 @@ function Curiosities() {
   useEffect(() => showCursor, [])
   return (
     <div
-      className="relative mx-auto grid max-w-[940px] grid-cols-2 gap-x-6 gap-y-10 bg-white p-6 [container-type:inline-size] lg:block lg:aspect-[1440/800] lg:p-0"
+      className="relative mx-auto grid max-w-[940px] select-none grid-cols-2 gap-x-4 gap-y-8 bg-white p-5 [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] sm:gap-x-8 sm:p-8 [container-type:inline-size] lg:block lg:aspect-[1440/800] lg:p-0"
+      onContextMenu={(e) => e.preventDefault()}
       style={{ backgroundImage: 'linear-gradient(rgba(10,10,10,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(10,10,10,.07) 1px, transparent 1px)', backgroundSize: 'calc(100% / 18) calc(100% / 10)' }}
     >
       <h2 className="col-span-2 mx-auto max-w-[460px] text-center font-serif text-2xl italic leading-snug lg:absolute lg:left-[51.7%] lg:top-[39%] lg:w-[29%] lg:max-w-none lg:-translate-x-1/2 lg:text-[max(20px,2.3cqw)] lg:leading-[1.25]">
@@ -341,22 +370,16 @@ function Curiosities() {
       {curiosities.map((c) => (
         <div
           key={c.src}
-          className="flex flex-col items-center gap-3 lg:contents"
+          className="flex flex-col items-center gap-3 last:col-span-2 lg:contents"
           style={{ ['--l' as string]: `${c.l}%`, ['--t' as string]: `${c.t}%`, ['--w' as string]: `${c.w}%`, ['--cl' as string]: `${c.cap?.l}%`, ['--ct' as string]: `${c.cap?.t}%`, ['--cw' as string]: `${c.cap?.w}%` }}
         >
-          {c.lamp ? <Lamp c={c} /> : c.berries ? <Berries c={c} /> : <motion.img
+          {c.lamp ? <Lamp c={c} /> : c.berries ? <Berries c={c} /> : c.swing ? <Plant c={c} /> : <motion.img
             src={c.src}
             alt={c.alt}
             draggable={false}
-            className={`${c.swing ? 'hide-cursor ' : ''}w-3/4 select-none mix-blend-multiply lg:absolute lg:left-[var(--l)] lg:top-[var(--t)] lg:w-[var(--w)]`}
-            onPointerEnter={c.swing ? hideCursor : undefined}
-            onPointerLeave={c.swing ? showCursor : undefined}
-            style={{ rotate: c.rot, transformOrigin: c.swing ? '50% 0%' : '50% 50%' }}
-            whileHover={
-              c.swing
-                ? { rotate: [0, 7, -7, 5, -5, 3, -3, 0], transition: { duration: 3.2, ease: 'easeInOut', repeat: Infinity } }
-                : { scale: 1.06, rotate: c.rot + 3 }
-            }
+            className="h-[120px] w-auto max-w-full sm:h-[160px] select-none object-contain mix-blend-multiply lg:absolute lg:left-[var(--l)] lg:top-[var(--t)] lg:h-auto lg:w-[var(--w)]"
+            style={{ rotate: c.rot }}
+            whileHover={{ scale: 1.06, rotate: c.rot + 3 }}
             transition={{ type: 'spring', stiffness: 260, damping: 14 }}
           />}
           {c.cap && (
@@ -373,7 +396,8 @@ function Curiosities() {
 export default function About() {
   return (
     <>
-      <section className="mx-auto grid max-w-[1180px] items-start gap-10 px-6 min-h-[100svh] content-center py-24 lg:grid-cols-[1.25fr_1fr] lg:gap-14">
+      <section className="wrap grid min-h-[100svh] content-center py-[var(--section-y)]">
+       <div className="mx-auto grid w-full max-w-[1180px] items-start gap-[clamp(2rem,4vw,2.5rem)] lg:grid-cols-[1.25fr_1fr] lg:gap-14">
         <Reveal>
           <div className="group relative">
             <AboutDoodles />
@@ -386,9 +410,9 @@ export default function About() {
               <span className="absolute -left-3 -top-3 h-6 w-24 -rotate-[4deg] bg-[#C7D6F2]/80" />
 
               <p className="font-mono text-[12px] tracking-wide text-ink">( about me )</p>
-              <h1 className="mt-3 font-serif text-3xl italic leading-none tracking-tight sm:text-4xl">hi, I’m Shreya.</h1>
+              <h1 className="mt-3 font-serif text-[clamp(1.75rem,1.45rem+0.85vw,2.375rem)] italic leading-none tracking-tight">hi, I’m Shreya.</h1>
 
-              <div className="font-dm mt-6 space-y-4 text-[14px] leading-relaxed sm:text-[15px]">
+              <div className="font-dm mt-6 space-y-4 text-[clamp(0.875rem,0.82rem+0.15vw,1rem)] leading-relaxed">
                 {paragraphs.map((p, i) => (
                   <p key={i}>{p}</p>
                 ))}
@@ -403,14 +427,15 @@ export default function About() {
             <Experience />
           </Reveal>
         </div>
+       </div>
       </section>
 
-      <section className="mx-auto max-w-[1000px] px-6 pb-20 pt-6 text-center">
+      <section className="mx-auto max-w-[calc(1000px+2*var(--gutter))] px-[var(--gutter)] pb-[var(--section-y)] pt-6 text-center">
         <Reveal>
-          <h2 className="font-grotesk text-4xl font-bold tracking-tight sm:text-5xl">
+          <h2 className="font-grotesk fs-h2 font-bold tracking-tight">
             Tools Behind Every <em className="font-serif font-normal text-lilac">Pixel</em>
           </h2>
-          <p className="font-dm mx-auto mt-4 max-w-2xl text-lg leading-snug">
+          <p className="font-dm fs-lg mx-auto mt-4 max-w-2xl leading-snug">
             The tools I use every day to research, design, collaborate and bring digital experiences to life.
           </p>
           <div className="relative mx-auto mt-6 hidden w-full max-w-[560px] sm:block">
@@ -421,7 +446,7 @@ export default function About() {
         </Reveal>
       </section>
 
-      <section className="px-4 pb-24 sm:px-6">
+      <section className="px-[var(--gutter)] pb-[var(--section-y)]">
         <Reveal>
           <Curiosities />
         </Reveal>
