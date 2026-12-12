@@ -136,10 +136,10 @@ export default function PixelScape() {
         const base = tops[1][clamp(h.c, 0, cols - 1)]
         const wall = rgb(h.wall, s.tint)
         for (let dr = 0; dr < 5; dr++) for (let dc = 0; dc < 9; dc++) px(x, h.c + dc, base - 5 + dr, wall)
-        for (let dr = 0; dr < 3; dr++) for (let dc = -1 + dr; dc < 10 - dr; dc++) px(x, h.c + dc, base - 8 + dr, rgb(s.roof, s.id === 'winter' ? 1 : s.tint))
+        for (let dr = 0; dr < 5; dr++) for (let dc = -1 + (4 - dr); dc < 10 - (4 - dr); dc++) px(x, h.c + dc, base - 10 + dr, rgb(s.roof, s.id === 'winter' ? 1 : s.tint)) // wide at the eaves, narrowing up to the ridge
         for (let dr = 0; dr < 2; dr++) for (let dc = 0; dc < 2; dc++) px(x, h.c + 1 + dc, base - 4 + dr, rgb(s.window))
         for (let dr = 0; dr < 3; dr++) px(x, h.c + 6, base - 3 + dr, rgb([110, 76, 56], s.tint))
-        px(x, h.c + 7, base - 9, rgb([120, 90, 80], s.tint)); px(x, h.c + 7, base - 10, rgb([120, 90, 80], s.tint))
+        px(x, h.c + 7, base - 9, rgb([120, 90, 80], s.tint)); px(x, h.c + 7, base - 10, rgb([120, 90, 80], s.tint)); px(x, h.c + 7, base - 11, rgb([120, 90, 80], s.tint))
       })
       trees.forEach((t) => {
         const base = tops[t.layer][t.c]
@@ -207,13 +207,14 @@ export default function PixelScape() {
     const wrapX = (v: number, span: number, pad: number) => (((v % span) + span) % span) - pad
     const clouds = (n: number, ts: number, y0: number, col: RGB, a: number, sz: number, seed: number) =>
       Array.from({ length: n }, (_, i) => cloud(wrapX(i * seed + ts * (0.0009 + i * 0.0003), cols + 60, 30), rows * (y0 + i * 0.08), sz + (i % 2) * 0.9, col, a))
+    // a full teardrop balloon: round envelope, narrow mouth, two ropes and a basket (rows -6 .. 9 around its centre)
     const balloon = (cx: number, cy: number, A: RGB, B: RGB) => {
-      for (let r = -5; r <= 3; r++) for (let c = -4; c <= 4; c++) {
-        const w = r < 0 ? 4 : r < 2 ? 4 - r * 0.8 : 4 - (r - 1) * 1.1
-        if (Math.abs(c) <= w) dot(cx + c, cy + r, Math.floor((c + 5) / 2) % 2 ? A : B)
+      for (let r = -6; r <= 4; r++) {
+        const w = r <= -1 ? 4.6 * Math.sqrt(Math.max(0, 1 - ((r + 1) / 5.6) ** 2)) : 4.6 - (r + 1) * 0.6
+        for (let c = -5; c <= 5; c++) if (Math.abs(c) <= w + 0.2) dot(cx + c, cy + r, Math.floor((c + 5) / 2) % 2 ? A : B)
       }
-      dot(cx - 2, cy + 4, [90, 70, 60]); dot(cx + 2, cy + 4, [90, 70, 60])
-      for (let c = -1; c <= 1; c++) for (let r = 5; r <= 6; r++) dot(cx + c, cy + r, [140, 92, 60])
+      for (let r = 5; r <= 6; r++) { dot(cx - 1, cy + r, [90, 70, 60]); dot(cx + 1, cy + r, [90, 70, 60]) }
+      for (let c = -1; c <= 1; c++) for (let r = 7; r <= 8; r++) dot(cx + c, cy + r, [140, 92, 60])
     }
     const falling = (n: number, ts: number, spMin: number, spVar: number, sway: number, drift: number, cols2: RGB[], a: number, seed: number) => {
       for (let i = 0; i < n; i++) {
@@ -255,8 +256,13 @@ export default function PixelScape() {
         disc(sx, sy, 4, (d) => mix([255, 205, 70], [255, 160, 70], d))
         clouds(3, ts, 0.18, CLOUD, 0.95, 2.4, 83)
         ;([[[226, 84, 52], [255, 214, 150]], [[58, 110, 214], [170, 200, 255]], [[236, 110, 160], [255, 200, 224]]] as RGB[][]).forEach((c2, n) => {
-          const y = rows * 0.95 - ((ts * 0.0036 * (0.8 + n * 0.25) + n * 30) % (rows * 0.66))
-          balloon(cols * (0.2 + n * 0.3) + Math.sin(ts * 0.0004 + n * 2) * 8 + ((ts * 0.0006 * (n + 1)) % 20), y, c2[0], c2[1])
+          // each balloon floats up through the open sky and fades in/out there, so it is never cut by the hills or the top edge
+          const p = ((ts * 0.00006 * (0.8 + n * 0.25) + n * 0.33) % 1)
+          const fade = Math.min(1, p / 0.12, (1 - p) / 0.12)
+          const y = Math.max(7, rows * 0.36 - p * rows * 0.22) // stays between the hilltops and the top edge, so the whole balloon (envelope, ropes, basket) shows
+          const keep = SA; SA = keep * fade
+          balloon(cols * (0.2 + n * 0.3) + Math.sin(ts * 0.0004 + n * 2) * 6 + p * 10, y, c2[0], c2[1])
+          SA = keep
         })
       } else if (sc.id === 'spring') {
         disc(cols * 0.8, rows * 0.3, 3.2, (d) => mix([255, 226, 120], [255, 190, 90], d))
@@ -323,7 +329,7 @@ export default function PixelScape() {
           const base = tops[1][clamp(h.c, 0, cols - 1)]
           for (let k = 0; k < 3; k++) {
             const life = ((ts * 0.006 + k * 6 + hi * 4) % 14) / 14
-            dot(h.c + 7 + Math.sin(ts * 0.002 + k + hi) * 1.5 + life * 3, base - 11 - life * 11, [150, 160, 190], 0.85 * (1 - life))
+            dot(h.c + 7 + Math.sin(ts * 0.002 + k + hi) * 1.5 + life * 3, base - 13 - life * 11, [150, 160, 190], 0.85 * (1 - life))
           }
         })
       }
@@ -366,7 +372,7 @@ export default function PixelScape() {
   }, [reduce])
 
   return (
-    <div ref={wrap} className="relative mt-auto h-[25svh] min-h-[170px] w-full overflow-hidden">
+    <div ref={wrap} className="relative mt-auto h-[clamp(110px,24svh,280px)] w-full overflow-hidden">
       <canvas ref={cv} className="absolute bottom-0 left-0 block" role="img"
         aria-label="Animated pixel countryside telling four short chapters: a morning walk, spring blossoms, a rainbow with growing flowers and a winter aurora." />
     </div>

@@ -5,7 +5,7 @@ export default function Footer() {
         <p className="md:justify-self-start">© {new Date().getFullYear()} Shreya Kathiria · Product Designer</p>
         {/* the dock glides into this slot when you reach the bottom of the page */}
         <div id="dock-slot" aria-hidden className="h-[56px] w-[236px]" />
-        <p className="md:justify-self-end">Vibe Coded. Designer Approved. Made with &lt;3</p>
+        <p className="md:justify-self-end">Vibe coded. Made with &lt;3</p>
       </div>
     </footer>
   )

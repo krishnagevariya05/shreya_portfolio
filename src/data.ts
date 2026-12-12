@@ -9,7 +9,7 @@ export const profile = {
   email: 'skathiria28@gmail.com',
   linkedin: 'https://www.linkedin.com/in/shreya-kathiria/',
   behance: 'https://www.behance.net/sckathiria',
-  resume: 'https://drive.google.com/', // TODO: Google Drive resume link (opens in new tab)
+  resume: 'https://drive.google.com/file/d/1J0u7kM_hyrfYnnwXyhibg2lsKzVbPzyV/view?usp=sharing', // Google Drive resume (opens in new tab)
 }
 
 export type Project = {

@@ -430,7 +430,7 @@ export default function About() {
        </div>
       </section>
 
-      <section className="mx-auto max-w-[calc(1000px+2*var(--gutter))] px-[var(--gutter)] pb-[var(--section-y)] pt-6 text-center">
+      <section className="mx-auto max-w-[calc(1000px+2*var(--gutter))] px-[var(--gutter)] pb-12 pt-6 text-center">
         <Reveal>
           <h2 className="font-grotesk fs-h2 font-bold tracking-tight">
             Tools Behind Every <em className="font-serif font-normal text-lilac">Pixel</em>
@@ -446,8 +446,9 @@ export default function About() {
         </Reveal>
       </section>
 
-      <section className="px-[var(--gutter)] pb-[var(--section-y)]">
-        <Reveal>
+      {/* a full screen of its own, so at the very bottom of the page only the board (and footer) is in view */}
+      <section className="flex min-h-[calc(100svh-var(--nav-h)-7.5rem)] items-end px-[var(--gutter)] pb-[var(--section-y)]">
+        <Reveal className="w-full">
           <Curiosities />
         </Reveal>
       </section>
