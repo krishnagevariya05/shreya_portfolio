@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { profile } from '../data'
+import { onScroll, scrollPos, toTop } from '../scroll'
 
 const link = 'rounded-full border border-transparent px-4 py-2 fs-nav font-medium text-ink transition hover:text-coral hover:border-white/70 hover:bg-white/45 hover:shadow-[0_6px_20px_rgba(10,10,10,.08),inset_0_1px_0_rgba(255,255,255,.9)] hover:backdrop-blur-md'
 
@@ -9,9 +10,9 @@ export default function Nav() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   useEffect(() => {
-    const f = () => setScrolled(scrollY > 12)
-    f(); addEventListener('scroll', f, { passive: true })
-    return () => removeEventListener('scroll', f)
+    const f = () => setScrolled(scrollPos() > 12)
+    f()
+    return onScroll(f)
   }, [])
   const close = () => setOpen(false)
   const { pathname } = useLocation()
@@ -19,7 +20,7 @@ export default function Nav() {
   const goHome = (e: React.MouseEvent) => {
     close()
     if (pathname === '/') { e.preventDefault(); history.replaceState(history.state, '', '/') }
-    scrollTo({ top: 0, behavior: 'smooth' })
+    toTop(true)
   }
   const goWork = (e: React.MouseEvent) => {
     close()

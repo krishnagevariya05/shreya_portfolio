@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { profile } from '../data'
+import { onScroll, toTop } from '../scroll'
 
 const btn = 'group relative grid h-11 w-11 place-items-center rounded-full text-ink transition hover:bg-lilac hover:text-white focus-visible:bg-lilac focus-visible:text-white'
 const tip = 'pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-ink px-2.5 py-1 text-[11px] font-medium text-white opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100'
@@ -25,11 +26,11 @@ export default function Dock() {
     }
     const queue = () => { if (!raf) raf = requestAnimationFrame(place) }
     place()
-    addEventListener('scroll', queue, { passive: true })
+    const offScroll = onScroll(queue)
     addEventListener('resize', queue)
     const ro = new ResizeObserver(queue)
     ro.observe(document.body)
-    return () => { cancelAnimationFrame(raf); removeEventListener('scroll', queue); removeEventListener('resize', queue); ro.disconnect() }
+    return () => { cancelAnimationFrame(raf); offScroll(); removeEventListener('resize', queue); ro.disconnect() }
   }, [])
 
   const copy = async () => {
@@ -63,7 +64,7 @@ export default function Dock() {
           <span className={tip}>Behance</span>
         </a>
 
-        <button onClick={() => { scrollTo({ top: 0, behavior: 'smooth' }); setHit(true); setTimeout(() => setHit(false), 900) }} className={`ml-1 flex h-11 items-center gap-1.5 rounded-full px-4 text-sm font-medium transition hover:bg-lilac hover:text-white focus-visible:bg-lilac focus-visible:text-white active:bg-lilac active:text-white ${hit ? 'bg-lilac text-white' : 'bg-ink/5 text-ink'}`}>
+        <button onClick={() => { toTop(true); setHit(true); setTimeout(() => setHit(false), 900) }} className={`ml-1 flex h-11 items-center gap-1.5 rounded-full px-4 text-sm font-medium transition hover:bg-lilac hover:text-white focus-visible:bg-lilac focus-visible:text-white active:bg-lilac active:text-white ${hit ? 'bg-lilac text-white' : 'bg-ink/5 text-ink'}`}>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M12 20.5V4M5 10.5 12 4l7 6.5" /></svg> Top
         </button>
       </div>

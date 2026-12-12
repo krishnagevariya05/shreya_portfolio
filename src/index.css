@@ -57,6 +57,9 @@ body {
   -webkit-font-smoothing: antialiased;
   overflow-x: clip; /* not hidden: hidden makes iOS Safari detach fixed bars from the top edge */
 }
+/* touch devices: the page scrolls inside #root, so nothing can ever show above the fixed navbar / behind the status bar */
+html.inner-scroll, html.inner-scroll body { height: 100%; overflow: hidden; }
+html.inner-scroll #root { position: fixed; inset: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior-y: none; -webkit-overflow-scrolling: touch; scroll-behavior: smooth; }
 ::selection { background: var(--color-lime); }
 :focus-visible { outline: 2px solid var(--color-coral); outline-offset: 3px; border-radius: 6px; }
 

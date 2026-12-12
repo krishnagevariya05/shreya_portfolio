@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import Hero from '../components/Hero'
 import Work from '../components/Work'
+import { onScroll as listen } from '../scroll'
 
 export default function Home() {
   // Keep the address bar in step with what is on screen: "/" while the hero shows, "/#work" once Selected work takes over.
@@ -15,8 +16,8 @@ export default function Home() {
       if (now !== want) history.replaceState(history.state, '', want)
     }
     const onScroll = () => { if (!raf) raf = requestAnimationFrame(sync) }
-    addEventListener('scroll', onScroll, { passive: true })
-    return () => { removeEventListener('scroll', onScroll); if (raf) cancelAnimationFrame(raf) }
+    const off = listen(onScroll)
+    return () => { off(); if (raf) cancelAnimationFrame(raf) }
   }, [])
   return (<><Hero /><Work /></>)
 }

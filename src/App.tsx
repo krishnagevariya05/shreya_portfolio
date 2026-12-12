@@ -4,6 +4,7 @@ import Nav from './components/Nav'
 import Footer from './components/Footer'
 import Cursor from './components/Cursor'
 import Dock from './components/Dock'
+import { toTop } from './scroll'
 import Home from './pages/Home'
 import About from './pages/About'
 
@@ -12,7 +13,7 @@ export default function App() {
   useEffect(() => {
     if (hash) {
       setTimeout(() => document.querySelector(hash)?.scrollIntoView({ behavior: 'smooth' }), 60)
-    } else window.scrollTo(0, 0)
+    } else toTop()
   }, [pathname, hash])
 
   return (

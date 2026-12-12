@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { useReducedMotion } from 'framer-motion'
+import { onScroll } from '../scroll'
 
 // Dot + ring cursor (after Framer's "Custom Circle Cursor"): a dot that sticks to the pointer and a ring that
 // trails it smoothly, grows over links/buttons and squeezes on click. Fine pointers only; the native cursor is hidden.
@@ -44,7 +45,7 @@ export default function Cursor() {
     }
     // content can move under a still pointer (scroll, animation): re-check it
     const recheck = () => { if (seen) evaluate(document.elementFromPoint(m.x, m.y)) }
-    addEventListener('scroll', recheck, { passive: true })
+    const offScroll = onScroll(recheck)
     const dn = () => { down = true; dragging = grab }, up = () => { down = false; dragging = false }
     const leave = () => { wrap.current!.style.opacity = '0'; seen = false }
     addEventListener('pointermove', move)
@@ -82,7 +83,7 @@ export default function Cursor() {
     return () => {
       cancelAnimationFrame(raf)
       document.documentElement.classList.remove('custom-cursor')
-      removeEventListener('scroll', recheck); removeEventListener('pointermove', move); removeEventListener('pointerdown', dn); removeEventListener('pointerup', up)
+      offScroll(); removeEventListener('pointermove', move); removeEventListener('pointerdown', dn); removeEventListener('pointerup', up)
       document.documentElement.removeEventListener('mouseleave', leave)
     }
   }, [reduce])
