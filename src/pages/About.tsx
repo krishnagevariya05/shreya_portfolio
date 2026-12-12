@@ -245,11 +245,11 @@ type Cur = { src: string; alt: string; l: number; t: number; w: number; rot: num
 const curiosities: Cur[] = [
   { src: '/hobbies/sunflower.png', alt: 'Sunflower painting stamp', l: 4.9, t: 8.8, w: 21.5, rot: -1, cap: { text: ['Always noticing the little details'], l: 5, t: 35, w: 21.5 } },
   { src: '/hobbies/plant.png', alt: 'Hanging plant', l: 42.4, t: 0, w: 12, rot: 0, swing: true, cap: { text: ['Collecting little greens'], l: 54.6, t: 9, w: 12 } },
-  { src: '/hobbies/sky.png', alt: 'Sunset and moon stamps', l: 75.7, t: 6.3, w: 19, rot: 0, cap: { text: ['Professional moon &', 'sunset chaser'], l: 86, t: 2.5, w: 11.5 } },
+  { src: '/hobbies/sky.png', alt: 'Sunset and moon stamps', l: 75.7, t: 9.8, w: 19, rot: 0, cap: { text: ['Professional moon &', 'sunset chaser'], l: 86, t: 2.5, w: 11.5 } },
   { src: '/hobbies/crafts.png', alt: 'Clay and paint stamps', l: 3.8, t: 59.4, w: 18.4, rot: 0, cap: { text: ['Picking up new crafts'], l: 17.4, t: 84.5, w: 12 } },
   { src: '/hobbies/lamp-off.png', alt: 'Flower lamp', l: 36.5, t: 67.3, w: 10.5, rot: 0, lamp: true },
   { src: '/hobbies/berries.png', alt: 'Strawberries with chocolate', l: 59.4, t: 76.3, w: 8.3, rot: 0, berries: true, cap: { text: ['Choco berry fan'], l: 47.5, t: 86.5, w: 11.5 } },
-  { src: '/hobbies/plush.png', alt: 'Plushie collection', l: 75, t: 50, w: 19.4, rot: 0, cap: { text: ['Plushie collector', 'Too many are never enough!'], l: 77, t: 83, w: 22 } },
+  { src: '/hobbies/plush.png', alt: 'Plushie collection', l: 75, t: 50, w: 19.4, rot: 0, cap: { text: ['Plushie collector', 'Too many are never enough!'], l: 77, t: 86, w: 22 } },
 ]
 
 // the custom cursor is hidden while the pointer is on an animated sticker
@@ -275,7 +275,7 @@ function Plant({ c }: { c: Cur }) {
       src={c.src}
       alt={c.alt}
       draggable={false}
-      className="hide-cursor h-[120px] w-auto max-w-full sm:h-[160px] cursor-default select-none object-contain mix-blend-multiply lg:absolute lg:left-[var(--l)] lg:top-[var(--t)] lg:h-auto lg:w-[var(--w)]"
+      className="hide-cursor h-[120px] w-auto max-w-full sm:h-[160px] cursor-default select-none object-contain lg:absolute lg:left-[var(--l)] lg:top-[var(--t)] lg:h-auto lg:w-[var(--w)]"
       {...h}
       style={{ transformOrigin: '50% 0%' }}
       animate={on ? { rotate: [0, 7, -7, 5, -5, 3, -3, 0] } : { rotate: 0 }}
@@ -301,7 +301,7 @@ function Lamp({ c }: { c: Cur }) {
         animate={flick}
         transition={t}
       />
-      <img src={c.src} alt={c.alt} draggable={false} className="absolute inset-0 h-full w-full select-none object-contain mix-blend-multiply" />
+      <img src={c.src} alt={c.alt} draggable={false} className="absolute inset-0 h-full w-full select-none object-contain" />
       {/* warm glow inside the shade: tints the glass but keeps its folds visible */}
       <motion.span
         className="pointer-events-none absolute inset-0 mix-blend-multiply"
@@ -325,7 +325,7 @@ function Berries({ c }: { c: Cur }) {
       className="hide-cursor relative aspect-square h-[110px] sm:h-[150px] cursor-default lg:absolute lg:left-[var(--l)] lg:top-[var(--t)] lg:h-auto lg:w-[var(--w)]"
       {...useTapHover(setOn)}
     >
-      <img src={c.src} alt={c.alt} draggable={false} className="h-full w-full select-none object-contain mix-blend-multiply" />
+      <img src={c.src} alt={c.alt} draggable={false} className="h-full w-full select-none object-contain" />
       <svg viewBox="0 0 100 100" className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" fill="none" strokeLinecap="round" strokeLinejoin="round">
         <defs><clipPath id="bowl"><circle cx="50" cy="50" r="42" /></clipPath></defs>
         {/* chocolate: one wide ribbon leaving the cup's mouth, arcing like a swan's neck into the bowl (drawn behind the cup) */}
@@ -360,10 +360,15 @@ function Curiosities() {
   useEffect(() => showCursor, [])
   return (
     <div
-      className="relative mx-auto grid max-w-[940px] select-none grid-cols-2 gap-x-4 gap-y-8 bg-white p-5 [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] sm:gap-x-8 sm:p-8 [container-type:inline-size] lg:block lg:aspect-[1440/800] lg:p-0"
-      onContextMenu={(e) => e.preventDefault()}
-      style={{ backgroundImage: 'linear-gradient(rgba(10,10,10,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(10,10,10,.07) 1px, transparent 1px)', backgroundSize: 'calc(100% / 18) calc(100% / 10)' }}
+      className="relative isolate mx-auto grid max-w-[940px] grid-cols-2 gap-x-4 gap-y-8 bg-white p-5 [-webkit-tap-highlight-color:transparent] [-webkit-touch-callout:none] sm:gap-x-8 sm:p-8 [container-type:inline-size] lg:block lg:aspect-[1440/800] lg:p-0"
+      onContextMenu={(e) => { if ((e.target as HTMLElement).tagName === 'IMG') e.preventDefault() }}
     >
+      {/* grid paper: square cells, behind everything (8 across on phones/tablets, 18 on desktop) */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 z-[-1] [--g:calc(100cqw/8)] lg:[--g:calc(100cqw/18)]"
+        style={{ backgroundImage: 'linear-gradient(rgba(10,10,10,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(10,10,10,.07) 1px, transparent 1px)', backgroundSize: 'var(--g) var(--g)' }}
+      />
       <h2 className="col-span-2 mx-auto max-w-[460px] text-center font-serif text-2xl italic leading-snug lg:absolute lg:left-[51.7%] lg:top-[39%] lg:w-[29%] lg:max-w-none lg:-translate-x-1/2 lg:text-[max(20px,2.3cqw)] lg:leading-[1.25]">
         When I’m not designing, I’m usually following another curiosity. You might find me:
       </h2>
@@ -377,13 +382,13 @@ function Curiosities() {
             src={c.src}
             alt={c.alt}
             draggable={false}
-            className="h-[120px] w-auto max-w-full sm:h-[160px] select-none object-contain mix-blend-multiply lg:absolute lg:left-[var(--l)] lg:top-[var(--t)] lg:h-auto lg:w-[var(--w)]"
+            className="h-[120px] w-auto max-w-full sm:h-[160px] select-none object-contain lg:absolute lg:left-[var(--l)] lg:top-[var(--t)] lg:h-auto lg:w-[var(--w)]"
             style={{ rotate: c.rot }}
             whileHover={{ scale: 1.06, rotate: c.rot + 3 }}
             transition={{ type: 'spring', stiffness: 260, damping: 14 }}
           />}
           {c.cap && (
-            <p className="text-center font-dm text-sm leading-snug lg:absolute lg:left-[var(--cl)] lg:top-[var(--ct)] lg:w-[var(--cw)] lg:text-[max(11px,1.1cqw)]">
+            <p className="text-center font-dm text-[12px] leading-snug lg:absolute lg:left-[calc(var(--cl)+var(--cw)/2)] lg:top-[var(--ct)] lg:w-max lg:-translate-x-1/2 lg:whitespace-nowrap">
               {c.cap.text.map((t, i) => <span key={i} className="block">{t}</span>)}
             </p>
           )}
