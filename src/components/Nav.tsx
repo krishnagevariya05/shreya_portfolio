@@ -34,7 +34,7 @@ export default function Nav() {
   return (
     <>
     <div aria-hidden className="h-[calc(var(--nav-h)+env(safe-area-inset-top,0px))]" />
-    <header className={`fixed inset-x-0 top-0 z-40 [transform:translateZ(0)] pt-[env(safe-area-inset-top,0px)] transition-all duration-300 before:absolute before:inset-x-0 before:bottom-full before:h-60 before:bg-paper ${scrolled || open ? 'border-b border-white/70 bg-paper/75 shadow-[0_1px_0_rgba(10,10,10,.05),0_10px_24px_-18px_rgba(10,10,10,.25)] backdrop-blur-[16px] backdrop-saturate-150' : 'border-b border-transparent bg-paper'}`}>
+    <header className={`fixed inset-x-0 top-0 z-40 [transform:translateZ(0)] pt-[env(safe-area-inset-top,0px)] transition-all duration-300 before:absolute before:inset-x-0 before:bottom-full before:h-60 before:bg-paper ${scrolled || open ? 'border-b border-ink/10 bg-paper shadow-[0_10px_24px_-18px_rgba(10,10,10,.25)] md:pointer-fine:border-white/70 md:pointer-fine:bg-paper/75 md:pointer-fine:backdrop-blur-[16px] md:pointer-fine:backdrop-saturate-150' : 'border-b border-transparent bg-paper'}`}>
       <nav aria-label="Primary" className="wrap flex h-[var(--nav-h)] items-center justify-between">
         <div className="flex items-center gap-2">
           <Link to="/" onClick={goHome} aria-label="Home" className="group grid h-10 w-10 place-items-center">
