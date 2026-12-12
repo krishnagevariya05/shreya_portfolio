@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { profile } from '../data'
 import { FloatSticker } from './Sticker'
@@ -25,6 +25,17 @@ function Letters({ text }: { text: string }) {
 
 export default function Hero() {
   const bounds = useRef<HTMLElement>(null)
+  const em = useRef<HTMLSpanElement>(null)
+  const [oneLine, setOneLine] = useState(true)
+  useEffect(() => {
+    const el = em.current
+    if (!el) return
+    const check = () => setOneLine(el.getClientRects().length <= 1 && el.getBoundingClientRect().height < parseFloat(getComputedStyle(el).fontSize) * 1.9)
+    check()
+    const ro = new ResizeObserver(check); ro.observe(el.parentElement!)
+    document.fonts?.ready.then(check)
+    return () => ro.disconnect()
+  }, [])
   const rise = (delay: number) => ({ initial: { opacity: 0, y: 36 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] as const } })
 
   return (
@@ -40,11 +51,11 @@ export default function Hero() {
           <motion.span className="block font-grotesk [text-wrap:balance]" {...rise(0)}>
             <Letters text="A Product Designer crafting clean, delightful user experiences that feel" />
           </motion.span>
-          <motion.span className="relative mt-1 inline-block font-serif italic text-lilac" {...rise(0.15)}>
+          <motion.span ref={em} className="relative mt-1 inline-block font-serif italic text-lilac" {...rise(0.15)}>
             <Letters text="human and effortless." />
-            <svg viewBox="0 0 400 20" preserveAspectRatio="none" className="absolute -bottom-3 left-0 h-3 w-full" fill="none" aria-hidden>
+            {oneLine && <svg viewBox="0 0 400 20" preserveAspectRatio="none" className="absolute -bottom-3 left-0 h-3 w-full" fill="none" aria-hidden>
               <motion.path d="M4 12 C 80 2, 140 18, 200 9 S 340 4, 396 12" stroke="#0A0A0A" strokeWidth="4" strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 1, duration: 0.9 }} />
-            </svg>
+            </svg>}
           </motion.span>
         </h1>
       <FloatSticker src="/stickers/flower.png" pos="left-[12%] bottom-[31%]" size={62} delay={0.4} dur={4.8} />
