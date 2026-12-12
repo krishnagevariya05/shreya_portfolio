@@ -40,7 +40,8 @@ body { transition: background-color .6s ease; }
 .spin-slow { animation: spin-slow 14s linear infinite; }
 @media (prefers-reduced-motion: reduce) { .spin-slow { animation: none; } }
 
-html[data-no-trail] .trail-canvas { opacity: 0 !important; }
+html[data-no-trail] .trail-canvas,
+html:has(.hide-cursor:hover) .trail-canvas { opacity: 0 !important; }
 
 @media (pointer: fine) {
   html.custom-cursor, html.custom-cursor * { cursor: none !important; }

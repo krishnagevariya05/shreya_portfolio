@@ -249,6 +249,10 @@ const curiosities: Cur[] = [
   { src: '/hobbies/plush.png', alt: 'Plushie collection', l: 75, t: 50, w: 19.4, rot: 0, cap: { text: ['Plushie collector', 'Too many are never enough!'], l: 77, t: 83, w: 22 } },
 ]
 
+// the custom cursor is hidden while the pointer is on an animated sticker
+const hideCursor = () => { document.documentElement.dataset.noTrail = '1' }
+const showCursor = () => { delete document.documentElement.dataset.noTrail }
+
 function Lamp({ c }: { c: Cur }) {
   const [on, setOn] = useState(false)
   // the picture never changes; the light is switched on *inside* the shade (clipped to the lamp's own outline)
@@ -257,9 +261,9 @@ function Lamp({ c }: { c: Cur }) {
   const mask = { WebkitMaskImage: `url(${c.src})`, maskImage: `url(${c.src})`, WebkitMaskSize: '100% 100%', maskSize: '100% 100%' }
   return (
     <div
-      className="relative aspect-[337/583] w-1/2 cursor-default lg:absolute lg:left-[var(--l)] lg:top-[var(--t)] lg:w-[var(--w)]"
-      onPointerEnter={() => setOn(true)}
-      onPointerLeave={() => setOn(false)}
+      className="hide-cursor relative aspect-[337/583] w-1/2 cursor-default lg:absolute lg:left-[var(--l)] lg:top-[var(--t)] lg:w-[var(--w)]"
+      onPointerEnter={() => { setOn(true); hideCursor() }}
+      onPointerLeave={() => { setOn(false); showCursor() }}
     >
       {/* faint light behind the glass */}
       <motion.span
@@ -289,9 +293,9 @@ function Berries({ c }: { c: Cur }) {
   const drawT = (delay: number, dur: number) => ({ pathLength: { duration: on ? dur : 0.4, ease: 'easeInOut' as const, delay: on ? delay : 0 }, opacity: { duration: 0.3, delay: on ? delay : 0.4 } })
   return (
     <motion.div
-      className="relative w-1/2 cursor-default lg:absolute lg:left-[var(--l)] lg:top-[var(--t)] lg:w-[var(--w)]"
-      onPointerEnter={() => setOn(true)}
-      onPointerLeave={() => setOn(false)}
+      className="hide-cursor relative w-1/2 cursor-default lg:absolute lg:left-[var(--l)] lg:top-[var(--t)] lg:w-[var(--w)]"
+      onPointerEnter={() => { setOn(true); hideCursor() }}
+      onPointerLeave={() => { setOn(false); showCursor() }}
     >
       <img src={c.src} alt={c.alt} draggable={false} className="w-full select-none mix-blend-multiply" />
       <svg viewBox="0 0 100 100" className="pointer-events-none absolute inset-0 h-full w-full overflow-visible" fill="none" strokeLinecap="round" strokeLinejoin="round">
@@ -325,6 +329,7 @@ function Berries({ c }: { c: Cur }) {
 }
 
 function Curiosities() {
+  useEffect(() => showCursor, [])
   return (
     <div
       className="relative mx-auto grid max-w-[940px] grid-cols-2 gap-x-6 gap-y-10 bg-white p-6 [container-type:inline-size] lg:block lg:aspect-[1440/800] lg:p-0"
@@ -343,7 +348,9 @@ function Curiosities() {
             src={c.src}
             alt={c.alt}
             draggable={false}
-            className="w-3/4 select-none mix-blend-multiply lg:absolute lg:left-[var(--l)] lg:top-[var(--t)] lg:w-[var(--w)]"
+            className={`${c.swing ? 'hide-cursor ' : ''}w-3/4 select-none mix-blend-multiply lg:absolute lg:left-[var(--l)] lg:top-[var(--t)] lg:w-[var(--w)]`}
+            onPointerEnter={c.swing ? hideCursor : undefined}
+            onPointerLeave={c.swing ? showCursor : undefined}
             style={{ rotate: c.rot, transformOrigin: c.swing ? '50% 0%' : '50% 50%' }}
             whileHover={
               c.swing
