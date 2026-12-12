@@ -49,7 +49,7 @@
 .fs-body { font-size: var(--fs-body); } .fs-sm { font-size: var(--fs-sm); } .fs-cap { font-size: var(--fs-cap); } .fs-nav { font-size: var(--fs-nav); }
 img, svg, video { max-width: 100%; }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; background: var(--color-paper); }
 body {
   background: var(--color-paper);
   color: var(--color-ink);

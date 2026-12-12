@@ -33,8 +33,8 @@ export default function Nav() {
 
   return (
     <>
-    <div aria-hidden className="h-[var(--nav-h)]" />
-    <header className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 before:absolute before:inset-x-0 before:bottom-full before:h-60 before:bg-paper ${scrolled || open ? 'border-b border-ink/10 bg-paper shadow-[0_10px_24px_-18px_rgba(10,10,10,.25)]' : 'border-b border-transparent bg-paper'}`}>
+    <div aria-hidden className="h-[calc(var(--nav-h)+env(safe-area-inset-top,0px))]" />
+    <header className={`fixed inset-x-0 top-0 z-40 pt-[env(safe-area-inset-top,0px)] transition-all duration-300 before:absolute before:inset-x-0 before:bottom-full before:h-60 before:bg-paper ${scrolled || open ? 'border-b border-ink/10 bg-paper shadow-[0_10px_24px_-18px_rgba(10,10,10,.25)]' : 'border-b border-transparent bg-paper'}`}>
       <nav aria-label="Primary" className="wrap flex h-[var(--nav-h)] items-center justify-between">
         <div className="flex items-center gap-2">
           <Link to="/" onClick={goHome} aria-label="Home" className="group grid h-10 w-10 place-items-center">
