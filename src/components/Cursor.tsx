@@ -89,14 +89,14 @@ export default function Cursor() {
   }, [reduce])
 
   return (
-    <div ref={wrap} aria-hidden className="trail-canvas pointer-events-none fixed inset-0 z-[80] opacity-0 transition-opacity duration-200 [@media(pointer:coarse)]:hidden">
+    <div ref={wrap} aria-hidden className="trail-canvas pointer-events-none fixed inset-0 z-[80] [zoom:var(--inv)] opacity-0 transition-opacity duration-200 [@media(pointer:coarse)]:hidden">
       <div ref={ring} className="absolute left-0 top-0 h-9 w-9 rounded-full border-[1.5px] border-lilac transition-[background-color] duration-200" />
       <div ref={hand} className="absolute left-0 top-0 h-8 w-8 opacity-0 [filter:drop-shadow(0_2px_2px_rgba(10,10,10,.3))]">
         <svg ref={openH} viewBox="0 0 32 32" className="h-full w-full" fill="#fff" stroke="#0A0A0A" strokeWidth="1.7" strokeLinejoin="round"><rect x="8" y="15" width="20.500" height="14" rx="7" /><rect x="10" y="2" width="5" height="19" rx="2.500" /><rect x="15" y="11" width="4.600" height="12" rx="2.300" /><rect x="19.400" y="12.500" width="4.400" height="11" rx="2.200" /><rect x="23.600" y="14.500" width="4" height="10" rx="2" /><rect x="3" y="14" width="5.200" height="11" rx="2.600" transform="rotate(-32 5.600 19.500)" /><rect x="9.500" y="17" width="17.500" height="11" rx="5.500" stroke="none" /></svg>
         <svg ref={closedH} viewBox="0 0 32 32" className="hidden h-full w-full" fill="#fff" stroke="#0A0A0A" strokeWidth="1.7" strokeLinejoin="round" style={{ display: 'none' }}><rect x="8" y="15" width="20.500" height="14" rx="7" /><rect x="10" y="2" width="5" height="19" rx="2.500" /><rect x="15" y="11" width="4.600" height="12" rx="2.300" /><rect x="19.400" y="12.500" width="4.400" height="11" rx="2.200" /><rect x="23.600" y="14.500" width="4" height="10" rx="2" /><rect x="3" y="14" width="5.200" height="11" rx="2.600" transform="rotate(-32 5.600 19.500)" /><rect x="9.500" y="17" width="17.500" height="11" rx="5.500" stroke="none" /></svg>
       </div>
-      <div ref={ibeam} className="absolute left-0 top-0 h-6 w-4 opacity-0 [filter:drop-shadow(0_0_1px_#fff)_drop-shadow(0_1px_1.5px_rgba(10,10,10,.3))]">
-        <svg viewBox="0 0 16 24" className="h-full w-full" fill="none" stroke="#0A0A0A" strokeWidth="1.8" strokeLinecap="round"><path d="M4 2.5h8M4 21.5h8M8 2.5v19" /></svg>
+      <div ref={ibeam} className="absolute left-0 top-0 h-5 w-3 opacity-0 [filter:drop-shadow(0_0_0.6px_#fff)]">
+        <svg viewBox="0 0 12 20" className="h-full w-full" fill="none" stroke="#2B2B2B" strokeWidth="1" strokeLinecap="butt"><path d="M3 1.5h6M3 18.5h6M6 1.5v17" /></svg>
       </div>
       <div ref={arrow} className="absolute left-0 top-0 h-6 w-6 opacity-0 [filter:drop-shadow(0_1px_1.5px_rgba(10,10,10,.35))]">
         <svg viewBox="0 0 24 24" className="h-full w-full" strokeLinejoin="round"><path d="M5 3 L5 19.5 L9.3 15.4 L12.2 22 L15 20.8 L12.2 14.4 L18 14.4 Z" fill="#0A0A0A" stroke="#fff" strokeWidth="1.6" /></svg>

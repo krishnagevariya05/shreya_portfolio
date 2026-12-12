@@ -19,7 +19,7 @@
 :root {
   --content-max: 1440px;
   --gutter: 16px;       /* 320-374 */
-  --nav-h: 64px;
+  --nav-h: calc(60px * var(--inv)); /* always 60 real pixels, even while the laptop scaling is on */
   --section-y: 48px;
   --grid-gap: 16px;
   --card-pad: 20px;
@@ -35,16 +35,25 @@
   --fs-nav: clamp(0.875rem, 0.8rem + 0.25vw, 1rem);    /* 14 -> 16 */
 }
 @media (min-width: 375px)  { :root { --gutter: 20px; } }
-@media (min-width: 768px)  { :root { --gutter: 32px; --nav-h: 72px; --section-y: 72px; --grid-gap: 20px; --card-pad: 24px; } }
-@media (min-width: 1024px) { :root { --gutter: 40px; --nav-h: 80px; --section-y: 96px; --grid-gap: 24px; --card-pad: 32px; } }
+@media (min-width: 768px)  { :root { --gutter: 32px; --section-y: 72px; --grid-gap: 20px; --card-pad: 24px; } }
+@media (min-width: 1024px) { :root { --gutter: 40px; --section-y: 96px; --grid-gap: 24px; --card-pad: 32px; } }
 @media (min-width: 1280px) { :root { --gutter: 56px; --section-y: 104px; } }
-@media (min-width: 1440px) { :root { --gutter: 72px; --nav-h: 88px; --section-y: 112px; --grid-gap: 28px; --card-pad: 40px; } }
+@media (min-width: 1440px) { :root { --gutter: 72px; --section-y: 112px; --grid-gap: 28px; --card-pad: 40px; } }
 @media (min-width: 1600px) { :root { --gutter: 96px; --grid-gap: 32px; } }
 @media (min-width: 1920px) { :root { --gutter: 120px; } }
+@media (min-width: 1920px) { :root { } }
 
+/* laptops (1280-1919px): the 1920px design is scaled down to fit, so every laptop shows the same proportions as a 1920 screen.
+   main.tsx sets the zoom; these tokens pin the 1920 values so the media queries above (which see the real width) don't interfere. */
+html.scaled {
+  --content-max: 1440px; --gutter: 120px; --section-y: 112px; --grid-gap: 32px; --card-pad: 40px;
+  --fs-hero: 5.25rem; --fs-h1: 4rem; --fs-h2: 3rem; --fs-h3: 2.25rem; --fs-h4: 1.625rem;
+  --fs-lg: 1.25rem; --fs-body: 1.125rem; --fs-sm: 0.9375rem; --fs-cap: 0.875rem; --fs-nav: 1rem;
+}
+html { --svh: 1svh; --vw: 1vw; --inv: 1; }
 *, *::before, *::after { box-sizing: border-box; }
 .wrap { width: 100%; max-width: calc(var(--content-max) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
-.fs-hero { font-size: min(var(--fs-hero), max(2.5rem, 8.4svh)); } /* also capped by viewport height so the hero fits short laptop screens */ .fs-h1 { font-size: var(--fs-h1); } .fs-h2 { font-size: var(--fs-h2); }
+.fs-hero { font-size: min(var(--fs-hero), max(2.5rem, calc(8.4*var(--svh)))); } /* also capped by viewport height so the hero fits short laptop screens */ .fs-h1 { font-size: var(--fs-h1); } .fs-h2 { font-size: var(--fs-h2); }
 .fs-h3 { font-size: var(--fs-h3); } .fs-h4 { font-size: var(--fs-h4); } .fs-lg { font-size: var(--fs-lg); }
 .fs-body { font-size: var(--fs-body); } .fs-sm { font-size: var(--fs-sm); } .fs-cap { font-size: var(--fs-cap); } .fs-nav { font-size: var(--fs-nav); }
 img, svg, video { max-width: 100%; }

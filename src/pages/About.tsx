@@ -396,8 +396,8 @@ function Curiosities() {
 export default function About() {
   return (
     <>
-      <section className="wrap grid min-h-[100svh] content-center py-[var(--section-y)]">
-       <div className="mx-auto grid w-full max-w-[1180px] items-start gap-[clamp(2rem,4vw,2.5rem)] lg:grid-cols-[1.25fr_1fr] lg:gap-14">
+      <section className="wrap grid min-h-[min(calc(100*var(--svh)),996px)] content-center py-[var(--section-y)]">
+       <div className="mx-auto grid w-full max-w-[1180px] items-start gap-[clamp(2rem,calc(4*var(--vw)),2.5rem)] lg:grid-cols-[1.25fr_1fr] lg:gap-14">
         <Reveal>
           <div className="group relative">
             <AboutDoodles />
@@ -410,9 +410,9 @@ export default function About() {
               <span className="absolute -left-3 -top-3 h-6 w-24 -rotate-[4deg] bg-[#C7D6F2]/80" />
 
               <p className="font-mono text-[12px] tracking-wide text-ink">( about me )</p>
-              <h1 className="mt-3 font-serif text-[clamp(1.75rem,1.45rem+0.85vw,2.375rem)] italic leading-none tracking-tight">hi, I’m Shreya.</h1>
+              <h1 className="mt-3 font-serif text-[clamp(1.75rem,calc(1.45rem+0.85*var(--vw)),2.375rem)] italic leading-none tracking-tight">hi, I’m Shreya.</h1>
 
-              <div className="font-dm mt-6 space-y-4 text-[clamp(0.875rem,0.82rem+0.15vw,1rem)] leading-relaxed">
+              <div className="font-dm mt-6 space-y-4 text-[clamp(0.875rem,calc(0.82rem+0.15*var(--vw)),1rem)] leading-relaxed">
                 {paragraphs.map((p, i) => (
                   <p key={i}>{p}</p>
                 ))}
@@ -447,7 +447,7 @@ export default function About() {
       </section>
 
       {/* a full screen of its own, so at the very bottom of the page only the board (and footer) is in view */}
-      <section className="flex min-h-[calc(100svh-var(--nav-h)-7.5rem)] items-end px-[var(--gutter)] pb-[var(--section-y)]">
+      <section className="flex min-h-[calc(min(calc(100*var(--svh)),996px)-60px-7.5rem)] items-end px-[var(--gutter)] pb-[var(--section-y)]">
         <Reveal className="w-full">
           <Curiosities />
         </Reveal>

@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { useReducedMotion } from 'framer-motion'
+import { k } from '../scroll'
 
 // A tiny-pixel countryside along the bottom of the hero. It has no sky layer, so it sits
 // straight on the page background, and tells four short chapters one after another:
@@ -102,9 +103,10 @@ export default function PixelScape() {
 
     const size = () => {
       const b = wrap.current!.getBoundingClientRect()
-      cell = innerWidth >= 1500 ? 4 : 3
-      cols = Math.ceil(b.width / cell)
-      rows = Math.max(36, Math.ceil(b.height / cell))
+      const bw = b.width / k, bh = b.height / k
+      cell = bw >= 1500 ? 4 : 3
+      cols = Math.ceil(bw / cell)
+      rows = Math.max(36, Math.ceil(bh / cell))
       dpr = Math.min(devicePixelRatio || 1, 2)
       canvas.width = cols * cell * dpr
       canvas.height = rows * cell * dpr
@@ -372,7 +374,7 @@ export default function PixelScape() {
   }, [reduce])
 
   return (
-    <div ref={wrap} className="relative mt-auto h-[clamp(110px,24svh,280px)] w-full overflow-hidden">
+    <div ref={wrap} className="relative mt-auto h-[clamp(110px,calc(24*var(--svh)),280px)] w-full overflow-hidden">
       <canvas ref={cv} className="absolute bottom-0 left-0 block" role="img"
         aria-label="Animated pixel countryside telling four short chapters: a morning walk, spring blossoms, a rainbow with growing flowers and a winter aurora." />
     </div>

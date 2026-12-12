@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
-import { scroller } from '../scroll'
+import { k, scroller } from '../scroll'
 
 // Scroll-linked fade: a block eases in over the first stretch after it enters from the bottom and fades/lifts away
 // over the last stretch before it leaves the top. The stretch is a fixed share of the viewport, so tall blocks on
@@ -13,7 +13,7 @@ export default function ScrollFade({ children, className }: { children: ReactNod
 
   useEffect(() => {
     const measure = () => {
-      const vh = innerHeight, h = ref.current?.offsetHeight ?? vh
+      const vh = innerHeight / k, h = ref.current?.offsetHeight ?? vh
       setEdge(Math.min(0.4, (vh * 0.22) / (vh + h)))
     }
     measure()
